@@ -1,0 +1,1805 @@
+{
+  "carrier": "KLM Royal Dutch Airlines",
+  "iata_code": "KL",
+  "hub": "AMS",
+  "eu261_rules": {
+    "regulation": "EU 261/2004",
+    "care_voucher_delay_minutes": 120,
+    "compensation_delay_minutes": 180,
+    "tiers_eur": {
+      "short_haul_under_1500km": 250,
+      "medium_haul_1500_to_3500km": 400,
+      "long_haul_over_3500km_3_to_4h": 300,
+      "long_haul_over_3500km_4h_plus": 600
+    },
+    "extraordinary_exempt_reasons": [
+      "WEATHER",
+      "ATC_RESTRICTION"
+    ]
+  },
+  "policies": {
+    "ECONOMY_LIGHT": {
+      "fare_class": "ECONOMY_LIGHT",
+      "min_connection_minutes_domestic": 40,
+      "min_connection_minutes_international": 50,
+      "free_rebook_on_disruption": true,
+      "disruption_delay_threshold_minutes": 120,
+      "free_rebook_voluntary": false,
+      "voluntary_change_allowed_eu_short_haul": false,
+      "same_cabin_only": true,
+      "allow_self_service_rebook": true,
+      "care_voucher_delay_threshold_minutes": 120,
+      "mandatory_escalation_conditions": [
+        "interline_partner",
+        "UMNR",
+        "voluntary_change",
+        "zero_eligible_seats"
+      ]
+    },
+    "ECONOMY_STANDARD": {
+      "fare_class": "ECONOMY_STANDARD",
+      "min_connection_minutes_domestic": 40,
+      "min_connection_minutes_international": 50,
+      "free_rebook_on_disruption": true,
+      "disruption_delay_threshold_minutes": 120,
+      "free_rebook_voluntary": false,
+      "voluntary_change_fee_eur": 70,
+      "same_cabin_only": true,
+      "allow_self_service_rebook": true,
+      "care_voucher_delay_threshold_minutes": 120,
+      "mandatory_escalation_conditions": [
+        "interline_partner",
+        "UMNR",
+        "zero_eligible_seats"
+      ]
+    },
+    "ECONOMY_FLEX": {
+      "fare_class": "ECONOMY_FLEX",
+      "min_connection_minutes_domestic": 40,
+      "min_connection_minutes_international": 50,
+      "free_rebook_on_disruption": true,
+      "disruption_delay_threshold_minutes": 120,
+      "free_rebook_voluntary": true,
+      "voluntary_change_fee_eur": 0,
+      "same_cabin_only": true,
+      "allow_self_service_rebook": true,
+      "care_voucher_delay_threshold_minutes": 120,
+      "mandatory_escalation_conditions": [
+        "interline_partner",
+        "UMNR",
+        "zero_eligible_seats"
+      ]
+    },
+    "PREMIUM_COMFORT": {
+      "fare_class": "PREMIUM_COMFORT",
+      "min_connection_minutes_domestic": 40,
+      "min_connection_minutes_international": 50,
+      "free_rebook_on_disruption": true,
+      "disruption_delay_threshold_minutes": 120,
+      "free_rebook_voluntary": true,
+      "voluntary_change_fee_eur": 0,
+      "same_cabin_only": true,
+      "allow_self_service_rebook": true,
+      "care_voucher_delay_threshold_minutes": 120,
+      "mandatory_escalation_conditions": [
+        "interline_partner",
+        "UMNR",
+        "zero_eligible_seats"
+      ]
+    },
+    "WORLD_BUSINESS": {
+      "fare_class": "WORLD_BUSINESS",
+      "min_connection_minutes_domestic": 40,
+      "min_connection_minutes_international": 50,
+      "free_rebook_on_disruption": true,
+      "disruption_delay_threshold_minutes": 60,
+      "free_rebook_voluntary": true,
+      "voluntary_change_fee_eur": 0,
+      "same_cabin_only": false,
+      "allow_self_service_rebook": true,
+      "care_voucher_delay_threshold_minutes": 120,
+      "mandatory_escalation_conditions": [
+        "interline_partner",
+        "UMNR",
+        "zero_eligible_seats"
+      ]
+    },
+    "SKYTEAM_PARTNER": {
+      "fare_class": "SKYTEAM_PARTNER",
+      "min_connection_minutes_domestic": 50,
+      "min_connection_minutes_international": 60,
+      "free_rebook_on_disruption": true,
+      "disruption_delay_threshold_minutes": 120,
+      "free_rebook_voluntary": false,
+      "same_cabin_only": true,
+      "allow_self_service_rebook": false,
+      "care_voucher_delay_threshold_minutes": 120,
+      "mandatory_escalation_conditions": [
+        "always_escalate_partner_ticket"
+      ]
+    }
+  },
+  "flights": [
+    {
+      "id": "20270415+KL+1820",
+      "flight_number": "KL1820",
+      "airline": {
+        "code": "KL",
+        "name": "KLM ROYAL DUTCH AIRLINES"
+      },
+      "carrier": "KLM",
+      "origin": "BER",
+      "destination": "AMS",
+      "date": "2027-04-15",
+      "departure_utc": "2027-04-15T08:00Z",
+      "arrival_utc": "2027-04-15T09:25Z",
+      "flightStatusPublic": "CANCELED",
+      "status": "CANCELLED",
+      "delay_minutes": 0,
+      "reason": "TECHNICAL",
+      "distance_km": 576,
+      "international": true,
+      "partner_operated": false,
+      "seats": {
+        "economy": 0,
+        "premium_comfort": 0,
+        "business": 0
+      }
+    },
+    {
+      "id": "20270415+KL+1822",
+      "flight_number": "KL1822",
+      "airline": {
+        "code": "KL",
+        "name": "KLM ROYAL DUTCH AIRLINES"
+      },
+      "carrier": "KLM",
+      "origin": "BER",
+      "destination": "AMS",
+      "date": "2027-04-15",
+      "departure_utc": "2027-04-15T09:30Z",
+      "arrival_utc": "2027-04-15T10:55Z",
+      "flightStatusPublic": "SCHEDULED",
+      "status": "ON_TIME",
+      "delay_minutes": 0,
+      "reason": null,
+      "distance_km": 576,
+      "international": true,
+      "partner_operated": false,
+      "seats": {
+        "economy": 6,
+        "premium_comfort": 2,
+        "business": 2
+      }
+    },
+    {
+      "id": "20270415+KL+1824",
+      "flight_number": "KL1824",
+      "airline": {
+        "code": "KL",
+        "name": "KLM ROYAL DUTCH AIRLINES"
+      },
+      "carrier": "KLM",
+      "origin": "BER",
+      "destination": "AMS",
+      "date": "2027-04-15",
+      "departure_utc": "2027-04-15T11:30Z",
+      "arrival_utc": "2027-04-15T12:55Z",
+      "flightStatusPublic": "SCHEDULED",
+      "status": "ON_TIME",
+      "delay_minutes": 0,
+      "reason": null,
+      "distance_km": 576,
+      "international": true,
+      "partner_operated": false,
+      "seats": {
+        "economy": 0,
+        "premium_comfort": 1,
+        "business": 3
+      }
+    },
+    {
+      "id": "20270415+KL+0641",
+      "flight_number": "KL641",
+      "airline": {
+        "code": "KL",
+        "name": "KLM ROYAL DUTCH AIRLINES"
+      },
+      "carrier": "KLM",
+      "origin": "AMS",
+      "destination": "JFK",
+      "date": "2027-04-15",
+      "departure_utc": "2027-04-15T12:25Z",
+      "arrival_utc": "2027-04-15T20:40Z",
+      "flightStatusPublic": "SCHEDULED",
+      "status": "ON_TIME",
+      "delay_minutes": 0,
+      "reason": null,
+      "distance_km": 5847,
+      "international": true,
+      "partner_operated": false,
+      "seats": {
+        "economy": 4,
+        "premium_comfort": 2,
+        "business": 3
+      }
+    },
+    {
+      "id": "20270415+KL+0643",
+      "flight_number": "KL643",
+      "airline": {
+        "code": "KL",
+        "name": "KLM ROYAL DUTCH AIRLINES"
+      },
+      "carrier": "KLM",
+      "origin": "AMS",
+      "destination": "JFK",
+      "date": "2027-04-15",
+      "departure_utc": "2027-04-15T13:15Z",
+      "arrival_utc": "2027-04-15T21:30Z",
+      "flightStatusPublic": "SCHEDULED",
+      "status": "ON_TIME",
+      "delay_minutes": 0,
+      "reason": null,
+      "distance_km": 5847,
+      "international": true,
+      "partner_operated": false,
+      "seats": {
+        "economy": 5,
+        "premium_comfort": 1,
+        "business": 1
+      }
+    },
+    {
+      "id": "20270415+KL+1001",
+      "flight_number": "KL1001",
+      "airline": {
+        "code": "KL",
+        "name": "KLM ROYAL DUTCH AIRLINES"
+      },
+      "carrier": "KLM",
+      "origin": "LHR",
+      "destination": "AMS",
+      "date": "2027-04-15",
+      "departure_utc": "2027-04-15T08:30Z",
+      "arrival_utc": "2027-04-15T09:50Z",
+      "flightStatusPublic": "DELAYED",
+      "status": "DELAYED",
+      "delay_minutes": 75,
+      "reason": "CREW",
+      "distance_km": 369,
+      "international": true,
+      "partner_operated": false,
+      "seats": {
+        "economy": 4,
+        "premium_comfort": 0,
+        "business": 2
+      }
+    },
+    {
+      "id": "20270415+KL+1229",
+      "flight_number": "KL1229",
+      "airline": {
+        "code": "KL",
+        "name": "KLM ROYAL DUTCH AIRLINES"
+      },
+      "carrier": "KLM",
+      "origin": "AMS",
+      "destination": "CDG",
+      "date": "2027-04-15",
+      "departure_utc": "2027-04-15T10:30Z",
+      "arrival_utc": "2027-04-15T11:50Z",
+      "flightStatusPublic": "SCHEDULED",
+      "status": "ON_TIME",
+      "delay_minutes": 0,
+      "reason": null,
+      "distance_km": 398,
+      "international": true,
+      "partner_operated": false,
+      "seats": {
+        "economy": 5,
+        "premium_comfort": 0,
+        "business": 2
+      }
+    },
+    {
+      "id": "20270415+KL+1233",
+      "flight_number": "KL1233",
+      "airline": {
+        "code": "KL",
+        "name": "KLM ROYAL DUTCH AIRLINES"
+      },
+      "carrier": "KLM",
+      "origin": "AMS",
+      "destination": "CDG",
+      "date": "2027-04-15",
+      "departure_utc": "2027-04-15T12:45Z",
+      "arrival_utc": "2027-04-15T14:05Z",
+      "flightStatusPublic": "SCHEDULED",
+      "status": "ON_TIME",
+      "delay_minutes": 0,
+      "reason": null,
+      "distance_km": 398,
+      "international": true,
+      "partner_operated": false,
+      "seats": {
+        "economy": 7,
+        "premium_comfort": 0,
+        "business": 3
+      }
+    },
+    {
+      "id": "20270415+KL+1235",
+      "flight_number": "KL1235",
+      "airline": {
+        "code": "KL",
+        "name": "KLM ROYAL DUTCH AIRLINES"
+      },
+      "carrier": "KLM",
+      "origin": "AMS",
+      "destination": "CDG",
+      "date": "2027-04-15",
+      "departure_utc": "2027-04-15T13:30Z",
+      "arrival_utc": "2027-04-15T14:50Z",
+      "flightStatusPublic": "SCHEDULED",
+      "status": "ON_TIME",
+      "delay_minutes": 0,
+      "reason": null,
+      "distance_km": 398,
+      "international": true,
+      "partner_operated": false,
+      "seats": {
+        "economy": 0,
+        "premium_comfort": 0,
+        "business": 2
+      }
+    },
+    {
+      "id": "20270415+KL+1665",
+      "flight_number": "KL1665",
+      "airline": {
+        "code": "KL",
+        "name": "KLM ROYAL DUTCH AIRLINES"
+      },
+      "carrier": "KLM",
+      "origin": "AMS",
+      "destination": "BCN",
+      "date": "2027-04-15",
+      "departure_utc": "2027-04-15T10:15Z",
+      "arrival_utc": "2027-04-15T12:30Z",
+      "flightStatusPublic": "DELAYED",
+      "status": "DELAYED",
+      "delay_minutes": 210,
+      "reason": "TECHNICAL",
+      "distance_km": 1240,
+      "international": true,
+      "partner_operated": false,
+      "seats": {
+        "economy": 1,
+        "premium_comfort": 0,
+        "business": 1
+      }
+    },
+    {
+      "id": "20270415+KL+1669",
+      "flight_number": "KL1669",
+      "airline": {
+        "code": "KL",
+        "name": "KLM ROYAL DUTCH AIRLINES"
+      },
+      "carrier": "KLM",
+      "origin": "AMS",
+      "destination": "BCN",
+      "date": "2027-04-15",
+      "departure_utc": "2027-04-15T11:30Z",
+      "arrival_utc": "2027-04-15T13:45Z",
+      "flightStatusPublic": "SCHEDULED",
+      "status": "ON_TIME",
+      "delay_minutes": 0,
+      "reason": null,
+      "distance_km": 1240,
+      "international": true,
+      "partner_operated": false,
+      "seats": {
+        "economy": 5,
+        "premium_comfort": 0,
+        "business": 2
+      }
+    },
+    {
+      "id": "20270415+KL+1763",
+      "flight_number": "KL1763",
+      "airline": {
+        "code": "KL",
+        "name": "KLM ROYAL DUTCH AIRLINES"
+      },
+      "carrier": "KLM",
+      "origin": "AMS",
+      "destination": "FRA",
+      "date": "2027-04-15",
+      "departure_utc": "2027-04-15T09:00Z",
+      "arrival_utc": "2027-04-15T10:15Z",
+      "flightStatusPublic": "DELAYED",
+      "status": "DELAYED",
+      "delay_minutes": 150,
+      "reason": "WEATHER",
+      "distance_km": 365,
+      "international": true,
+      "partner_operated": false,
+      "seats": {
+        "economy": 2,
+        "premium_comfort": 0,
+        "business": 1
+      }
+    },
+    {
+      "id": "20270415+KL+1765",
+      "flight_number": "KL1765",
+      "airline": {
+        "code": "KL",
+        "name": "KLM ROYAL DUTCH AIRLINES"
+      },
+      "carrier": "KLM",
+      "origin": "AMS",
+      "destination": "FRA",
+      "date": "2027-04-15",
+      "departure_utc": "2027-04-15T10:00Z",
+      "arrival_utc": "2027-04-15T11:15Z",
+      "flightStatusPublic": "SCHEDULED",
+      "status": "ON_TIME",
+      "delay_minutes": 0,
+      "reason": null,
+      "distance_km": 365,
+      "international": true,
+      "partner_operated": false,
+      "seats": {
+        "economy": 6,
+        "premium_comfort": 0,
+        "business": 2
+      }
+    },
+    {
+      "id": "20270415+KL+1571",
+      "flight_number": "KL1571",
+      "airline": {
+        "code": "KL",
+        "name": "KLM ROYAL DUTCH AIRLINES"
+      },
+      "carrier": "KLM",
+      "origin": "AMS",
+      "destination": "FCO",
+      "date": "2027-04-15",
+      "departure_utc": "2027-04-15T09:40Z",
+      "arrival_utc": "2027-04-15T11:55Z",
+      "flightStatusPublic": "CANCELED",
+      "status": "CANCELLED",
+      "delay_minutes": 0,
+      "reason": "CREW",
+      "distance_km": 1296,
+      "international": true,
+      "partner_operated": false,
+      "seats": {
+        "economy": 0,
+        "premium_comfort": 0,
+        "business": 0
+      }
+    },
+    {
+      "id": "20270415+KL+1575",
+      "flight_number": "KL1575",
+      "airline": {
+        "code": "KL",
+        "name": "KLM ROYAL DUTCH AIRLINES"
+      },
+      "carrier": "KLM",
+      "origin": "AMS",
+      "destination": "FCO",
+      "date": "2027-04-15",
+      "departure_utc": "2027-04-15T13:20Z",
+      "arrival_utc": "2027-04-15T15:35Z",
+      "flightStatusPublic": "SCHEDULED",
+      "status": "ON_TIME",
+      "delay_minutes": 0,
+      "reason": null,
+      "distance_km": 1296,
+      "international": true,
+      "partner_operated": false,
+      "seats": {
+        "economy": 0,
+        "premium_comfort": 0,
+        "business": 2
+      }
+    },
+    {
+      "id": "20270415+KL+1701",
+      "flight_number": "KL1701",
+      "airline": {
+        "code": "KL",
+        "name": "KLM ROYAL DUTCH AIRLINES"
+      },
+      "carrier": "KLM",
+      "origin": "MAD",
+      "destination": "AMS",
+      "date": "2027-04-15",
+      "departure_utc": "2027-04-15T07:45Z",
+      "arrival_utc": "2027-04-15T10:25Z",
+      "flightStatusPublic": "CANCELED",
+      "status": "CANCELLED",
+      "delay_minutes": 0,
+      "reason": "TECHNICAL",
+      "distance_km": 1460,
+      "international": true,
+      "partner_operated": false,
+      "fault_mode": "transient_503",
+      "seats": {
+        "economy": 0,
+        "premium_comfort": 0,
+        "business": 0
+      }
+    },
+    {
+      "id": "20270415+KL+1703",
+      "flight_number": "KL1703",
+      "airline": {
+        "code": "KL",
+        "name": "KLM ROYAL DUTCH AIRLINES"
+      },
+      "carrier": "KLM",
+      "origin": "MAD",
+      "destination": "AMS",
+      "date": "2027-04-15",
+      "departure_utc": "2027-04-15T09:15Z",
+      "arrival_utc": "2027-04-15T11:55Z",
+      "flightStatusPublic": "SCHEDULED",
+      "status": "ON_TIME",
+      "delay_minutes": 0,
+      "reason": null,
+      "distance_km": 1460,
+      "international": true,
+      "partner_operated": false,
+      "seats": {
+        "economy": 6,
+        "premium_comfort": 2,
+        "business": 2
+      }
+    },
+    {
+      "id": "20270415+KL+1231",
+      "flight_number": "KL1231",
+      "airline": {
+        "code": "KL",
+        "name": "KLM ROYAL DUTCH AIRLINES"
+      },
+      "carrier": "KLM",
+      "origin": "AMS",
+      "destination": "CDG",
+      "date": "2027-04-15",
+      "departure_utc": "2027-04-15T12:25Z",
+      "arrival_utc": "2027-04-15T13:45Z",
+      "flightStatusPublic": "SCHEDULED",
+      "status": "ON_TIME",
+      "delay_minutes": 0,
+      "reason": null,
+      "distance_km": 398,
+      "international": true,
+      "partner_operated": false,
+      "seats": {
+        "economy": 5,
+        "premium_comfort": 0,
+        "business": 2
+      }
+    },
+    {
+      "id": "20270415+AF+1141",
+      "flight_number": "AF1141",
+      "airline": {
+        "code": "AF",
+        "name": "AIR FRANCE"
+      },
+      "carrier": "Air France",
+      "origin": "AMS",
+      "destination": "CDG",
+      "date": "2027-04-15",
+      "departure_utc": "2027-04-15T13:10Z",
+      "arrival_utc": "2027-04-15T14:30Z",
+      "flightStatusPublic": "SCHEDULED",
+      "status": "ON_TIME",
+      "delay_minutes": 0,
+      "reason": null,
+      "distance_km": 398,
+      "international": true,
+      "partner_operated": true,
+      "seats": {
+        "economy": 4,
+        "premium_comfort": 0,
+        "business": 2
+      }
+    },
+    {
+      "id": "20270415+KL+0427",
+      "flight_number": "KL427",
+      "airline": {
+        "code": "KL",
+        "name": "KLM ROYAL DUTCH AIRLINES"
+      },
+      "carrier": "KLM",
+      "origin": "AMS",
+      "destination": "DXB",
+      "date": "2027-04-15",
+      "departure_utc": "2027-04-15T14:55Z",
+      "arrival_utc": "2027-04-15T23:25Z",
+      "flightStatusPublic": "CANCELED",
+      "status": "CANCELLED",
+      "delay_minutes": 0,
+      "reason": "WEATHER",
+      "distance_km": 5175,
+      "international": true,
+      "partner_operated": false,
+      "seats": {
+        "economy": 0,
+        "premium_comfort": 0,
+        "business": 0
+      }
+    },
+    {
+      "id": "20270416+KL+0429",
+      "flight_number": "KL429",
+      "airline": {
+        "code": "KL",
+        "name": "KLM ROYAL DUTCH AIRLINES"
+      },
+      "carrier": "KLM",
+      "origin": "AMS",
+      "destination": "DXB",
+      "date": "2027-04-16",
+      "departure_utc": "2027-04-16T08:40Z",
+      "arrival_utc": "2027-04-16T17:10Z",
+      "flightStatusPublic": "SCHEDULED",
+      "status": "ON_TIME",
+      "delay_minutes": 0,
+      "reason": null,
+      "distance_km": 5175,
+      "international": true,
+      "partner_operated": false,
+      "seats": {
+        "economy": 6,
+        "premium_comfort": 2,
+        "business": 4
+      }
+    },
+    {
+      "id": "20270415+KL+1005",
+      "flight_number": "KL1005",
+      "airline": {
+        "code": "KL",
+        "name": "KLM ROYAL DUTCH AIRLINES"
+      },
+      "carrier": "KLM",
+      "origin": "LHR",
+      "destination": "AMS",
+      "date": "2027-04-15",
+      "departure_utc": "2027-04-15T10:30Z",
+      "arrival_utc": "2027-04-15T11:50Z",
+      "flightStatusPublic": "SCHEDULED",
+      "status": "ON_TIME",
+      "delay_minutes": 0,
+      "reason": null,
+      "distance_km": 369,
+      "international": true,
+      "partner_operated": false,
+      "seats": {
+        "economy": 6,
+        "premium_comfort": 2,
+        "business": 3
+      }
+    },
+    {
+      "id": "20270415+KL+1351",
+      "flight_number": "KL1351",
+      "airline": {
+        "code": "KL",
+        "name": "KLM ROYAL DUTCH AIRLINES"
+      },
+      "carrier": "KLM",
+      "origin": "AMS",
+      "destination": "WAW",
+      "date": "2027-04-15",
+      "departure_utc": "2027-04-15T11:10Z",
+      "arrival_utc": "2027-04-15T13:10Z",
+      "flightStatusPublic": "DELAYED",
+      "status": "DELAYED",
+      "delay_minutes": 195,
+      "reason": "TECHNICAL",
+      "distance_km": 1094,
+      "international": true,
+      "partner_operated": false,
+      "seats": {
+        "economy": 3,
+        "premium_comfort": 0,
+        "business": 1
+      }
+    },
+    {
+      "id": "20270415+KL+1353",
+      "flight_number": "KL1353",
+      "airline": {
+        "code": "KL",
+        "name": "KLM ROYAL DUTCH AIRLINES"
+      },
+      "carrier": "KLM",
+      "origin": "AMS",
+      "destination": "WAW",
+      "date": "2027-04-15",
+      "departure_utc": "2027-04-15T12:15Z",
+      "arrival_utc": "2027-04-15T14:15Z",
+      "flightStatusPublic": "SCHEDULED",
+      "status": "ON_TIME",
+      "delay_minutes": 0,
+      "reason": null,
+      "distance_km": 1094,
+      "international": true,
+      "partner_operated": false,
+      "seats": {
+        "economy": 5,
+        "premium_comfort": 0,
+        "business": 2
+      }
+    }
+  ],
+  "bookings": [
+    {
+      "pnr": "KL801A",
+      "last_name": "De Vries",
+      "passenger_name": "Sanne De Vries",
+      "passenger_count": 1,
+      "flying_blue_tier": "GOLD",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_FLEX",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "KL1820",
+          "date": "2027-04-15",
+          "origin": "BER",
+          "destination": "AMS"
+        },
+        {
+          "flight_number": "KL641",
+          "date": "2027-04-15",
+          "origin": "AMS",
+          "destination": "JFK"
+        }
+      ]
+    },
+    {
+      "pnr": "KL802B",
+      "last_name": "Bakker",
+      "passenger_name": "Thijs Bakker",
+      "passenger_count": 1,
+      "flying_blue_tier": "SILVER",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_STANDARD",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "KL1001",
+          "date": "2027-04-15",
+          "origin": "LHR",
+          "destination": "AMS"
+        },
+        {
+          "flight_number": "KL1229",
+          "date": "2027-04-15",
+          "origin": "AMS",
+          "destination": "CDG"
+        }
+      ]
+    },
+    {
+      "pnr": "KL803C",
+      "last_name": "Jansen",
+      "passenger_name": "Lotte Jansen",
+      "passenger_count": 1,
+      "flying_blue_tier": "EXPLORER",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_LIGHT",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "KL1765",
+          "date": "2027-04-15",
+          "origin": "AMS",
+          "destination": "FRA"
+        }
+      ]
+    },
+    {
+      "pnr": "KL804D",
+      "last_name": "Van Dijk",
+      "passenger_name": "Bram Van Dijk",
+      "passenger_count": 1,
+      "flying_blue_tier": "PLATINUM",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_FLEX",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "KL1701",
+          "date": "2027-04-15",
+          "origin": "MAD",
+          "destination": "AMS"
+        },
+        {
+          "flight_number": "KL1233",
+          "date": "2027-04-15",
+          "origin": "AMS",
+          "destination": "CDG"
+        }
+      ]
+    },
+    {
+      "pnr": "KL805E",
+      "last_name": "Vermeer",
+      "passenger_name": "Noa Vermeer",
+      "passenger_count": 1,
+      "flying_blue_tier": "EXPLORER",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_LIGHT",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "KL1571",
+          "date": "2027-04-15",
+          "origin": "AMS",
+          "destination": "FCO"
+        }
+      ]
+    },
+    {
+      "pnr": "KL806F",
+      "last_name": "Visser",
+      "passenger_name": "Daan Visser",
+      "passenger_count": 1,
+      "flying_blue_tier": "ULTIMATE",
+      "cabin": "business",
+      "fare_class": "WORLD_BUSINESS",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "KL1005",
+          "date": "2027-04-15",
+          "origin": "LHR",
+          "destination": "AMS"
+        },
+        {
+          "flight_number": "KL427",
+          "date": "2027-04-15",
+          "origin": "AMS",
+          "destination": "DXB"
+        }
+      ]
+    },
+    {
+      "pnr": "KL807G",
+      "last_name": "Laurent",
+      "passenger_name": "Camille Laurent",
+      "passenger_count": 1,
+      "flying_blue_tier": "GOLD",
+      "cabin": "economy",
+      "fare_class": "SKYTEAM_PARTNER",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "KL1703",
+          "date": "2027-04-15",
+          "origin": "MAD",
+          "destination": "AMS"
+        },
+        {
+          "flight_number": "AF1141",
+          "date": "2027-04-15",
+          "origin": "AMS",
+          "destination": "CDG"
+        }
+      ]
+    },
+    {
+      "pnr": "KL810K",
+      "last_name": "Meijer",
+      "passenger_name": "Finn Meijer",
+      "passenger_count": 1,
+      "flying_blue_tier": "EXPLORER",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_LIGHT",
+      "ssr": [
+        "UMNR"
+      ],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "KL1001",
+          "date": "2027-04-15",
+          "origin": "LHR",
+          "destination": "AMS"
+        }
+      ]
+    },
+    {
+      "pnr": "KL811L",
+      "last_name": "Hendriks",
+      "passenger_name": "Eva Hendriks",
+      "passenger_count": 2,
+      "flying_blue_tier": "PLATINUM",
+      "cabin": "business",
+      "fare_class": "WORLD_BUSINESS",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "KL1820",
+          "date": "2027-04-15",
+          "origin": "BER",
+          "destination": "AMS"
+        },
+        {
+          "flight_number": "KL641",
+          "date": "2027-04-15",
+          "origin": "AMS",
+          "destination": "JFK"
+        }
+      ]
+    },
+    {
+      "pnr": "KL812M",
+      "last_name": "Kowalski",
+      "passenger_name": "Marek Kowalski",
+      "passenger_count": 1,
+      "flying_blue_tier": "SILVER",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_FLEX",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "KL1351",
+          "date": "2027-04-15",
+          "origin": "AMS",
+          "destination": "WAW"
+        }
+      ]
+    },
+    {
+      "pnr": "KL816Q",
+      "last_name": "Smit",
+      "passenger_name": "Anouk Smit",
+      "passenger_count": 1,
+      "flying_blue_tier": "EXPLORER",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_LIGHT",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "KL1669",
+          "date": "2027-04-15",
+          "origin": "AMS",
+          "destination": "BCN"
+        }
+      ]
+    },
+    {
+      "pnr": "KL820U",
+      "last_name": "Mulder",
+      "passenger_name": "Stijn Mulder",
+      "passenger_count": 1,
+      "flying_blue_tier": "GOLD",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_LIGHT",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "KL1665",
+          "date": "2027-04-15",
+          "origin": "AMS",
+          "destination": "BCN"
+        }
+      ]
+    },
+    {
+      "pnr": "KL821V",
+      "last_name": "Bos",
+      "passenger_name": "Mila Bos",
+      "passenger_count": 1,
+      "flying_blue_tier": "SILVER",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_STANDARD",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "KL1763",
+          "date": "2027-04-15",
+          "origin": "AMS",
+          "destination": "FRA"
+        }
+      ]
+    },
+    {
+      "pnr": "KL828C",
+      "last_name": "Pieters",
+      "passenger_name": "Lars Pieters",
+      "passenger_count": 2,
+      "flying_blue_tier": "GOLD",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_STANDARD",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "KL1665",
+          "date": "2027-04-15",
+          "origin": "AMS",
+          "destination": "BCN"
+        }
+      ]
+    },
+    {
+      "pnr": "KL808H",
+      "last_name": "De Jong",
+      "passenger_name": "Ruben De Jong",
+      "passenger_count": 1,
+      "flying_blue_tier": "SILVER",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_STANDARD",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "KL1229",
+          "date": "2027-04-15",
+          "origin": "AMS",
+          "destination": "CDG"
+        }
+      ]
+    },
+    {
+      "pnr": "KL809J",
+      "last_name": "Van Leeuwen",
+      "passenger_name": "Femke Van Leeuwen",
+      "passenger_count": 2,
+      "flying_blue_tier": "GOLD",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_FLEX",
+      "ssr": [
+        "VGML"
+      ],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "KL1005",
+          "date": "2027-04-15",
+          "origin": "LHR",
+          "destination": "AMS"
+        },
+        {
+          "flight_number": "KL643",
+          "date": "2027-04-15",
+          "origin": "AMS",
+          "destination": "JFK"
+        }
+      ]
+    },
+    {
+      "pnr": "KL813N",
+      "last_name": "Vermeulen",
+      "passenger_name": "Bram Vermeulen",
+      "passenger_count": 1,
+      "flying_blue_tier": "EXPLORER",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_LIGHT",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "KL1669",
+          "date": "2027-04-15",
+          "origin": "AMS",
+          "destination": "BCN"
+        }
+      ]
+    },
+    {
+      "pnr": "KL814O",
+      "last_name": "Van der Berg",
+      "passenger_name": "Sophie Van der Berg",
+      "passenger_count": 2,
+      "flying_blue_tier": "PLATINUM",
+      "cabin": "business",
+      "fare_class": "WORLD_BUSINESS",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "KL1822",
+          "date": "2027-04-15",
+          "origin": "BER",
+          "destination": "AMS"
+        },
+        {
+          "flight_number": "KL429",
+          "date": "2027-04-16",
+          "origin": "AMS",
+          "destination": "DXB"
+        }
+      ]
+    },
+    {
+      "pnr": "KL815P",
+      "last_name": "Kuipers",
+      "passenger_name": "Niek Kuipers",
+      "passenger_count": 1,
+      "flying_blue_tier": "SILVER",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_STANDARD",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "KL1765",
+          "date": "2027-04-15",
+          "origin": "AMS",
+          "destination": "FRA"
+        }
+      ]
+    },
+    {
+      "pnr": "KL817R",
+      "last_name": "Schouten",
+      "passenger_name": "Iris Schouten",
+      "passenger_count": 1,
+      "flying_blue_tier": "GOLD",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_FLEX",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "KL1353",
+          "date": "2027-04-15",
+          "origin": "AMS",
+          "destination": "WAW"
+        }
+      ]
+    },
+    {
+      "pnr": "KL818S",
+      "last_name": "Peeters",
+      "passenger_name": "Timo Peeters",
+      "passenger_count": 2,
+      "flying_blue_tier": "EXPLORER",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_STANDARD",
+      "ssr": [
+        "WCHR"
+      ],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "KL1703",
+          "date": "2027-04-15",
+          "origin": "MAD",
+          "destination": "AMS"
+        },
+        {
+          "flight_number": "KL1231",
+          "date": "2027-04-15",
+          "origin": "AMS",
+          "destination": "CDG"
+        }
+      ]
+    },
+    {
+      "pnr": "KL819T",
+      "last_name": "Gerritsen",
+      "passenger_name": "Maud Gerritsen",
+      "passenger_count": 1,
+      "flying_blue_tier": "PLATINUM",
+      "cabin": "premium_comfort",
+      "fare_class": "PREMIUM_COMFORT",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "KL641",
+          "date": "2027-04-15",
+          "origin": "AMS",
+          "destination": "JFK"
+        }
+      ]
+    },
+    {
+      "pnr": "KL822W",
+      "last_name": "Willems",
+      "passenger_name": "Luuk Willems",
+      "passenger_count": 1,
+      "flying_blue_tier": "SILVER",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_LIGHT",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "KL1233",
+          "date": "2027-04-15",
+          "origin": "AMS",
+          "destination": "CDG"
+        }
+      ]
+    },
+    {
+      "pnr": "KL823X",
+      "last_name": "Hoekstra",
+      "passenger_name": "Yara Hoekstra",
+      "passenger_count": 3,
+      "flying_blue_tier": "GOLD",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_FLEX",
+      "ssr": [
+        "CHML"
+      ],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "KL1005",
+          "date": "2027-04-15",
+          "origin": "LHR",
+          "destination": "AMS"
+        },
+        {
+          "flight_number": "KL1669",
+          "date": "2027-04-15",
+          "origin": "AMS",
+          "destination": "BCN"
+        }
+      ]
+    },
+    {
+      "pnr": "KL824Y",
+      "last_name": "Maas",
+      "passenger_name": "Ties Maas",
+      "passenger_count": 1,
+      "flying_blue_tier": "EXPLORER",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_STANDARD",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "KL1575",
+          "date": "2027-04-15",
+          "origin": "AMS",
+          "destination": "FCO"
+        }
+      ]
+    },
+    {
+      "pnr": "KL825Z",
+      "last_name": "Vink",
+      "passenger_name": "Eline Vink",
+      "passenger_count": 2,
+      "flying_blue_tier": "ULTIMATE",
+      "cabin": "business",
+      "fare_class": "WORLD_BUSINESS",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "KL1824",
+          "date": "2027-04-15",
+          "origin": "BER",
+          "destination": "AMS"
+        },
+        {
+          "flight_number": "KL641",
+          "date": "2027-04-15",
+          "origin": "AMS",
+          "destination": "JFK"
+        }
+      ]
+    },
+    {
+      "pnr": "KL826A",
+      "last_name": "Bosman",
+      "passenger_name": "Jeroen Bosman",
+      "passenger_count": 1,
+      "flying_blue_tier": "SILVER",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_STANDARD",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "KL1763",
+          "date": "2027-04-15",
+          "origin": "AMS",
+          "destination": "FRA"
+        }
+      ]
+    },
+    {
+      "pnr": "KL827B",
+      "last_name": "Koster",
+      "passenger_name": "Nina Koster",
+      "passenger_count": 1,
+      "flying_blue_tier": "GOLD",
+      "cabin": "economy",
+      "fare_class": "SKYTEAM_PARTNER",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "KL1703",
+          "date": "2027-04-15",
+          "origin": "MAD",
+          "destination": "AMS"
+        },
+        {
+          "flight_number": "AF1141",
+          "date": "2027-04-15",
+          "origin": "AMS",
+          "destination": "CDG"
+        }
+      ]
+    },
+    {
+      "pnr": "KL829D",
+      "last_name": "Timmermans",
+      "passenger_name": "Sander Timmermans",
+      "passenger_count": 1,
+      "flying_blue_tier": "EXPLORER",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_LIGHT",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "KL1351",
+          "date": "2027-04-15",
+          "origin": "AMS",
+          "destination": "WAW"
+        }
+      ]
+    },
+    {
+      "pnr": "KL830E",
+      "last_name": "Van Loon",
+      "passenger_name": "Lieke Van Loon",
+      "passenger_count": 2,
+      "flying_blue_tier": "PLATINUM",
+      "cabin": "premium_comfort",
+      "fare_class": "PREMIUM_COMFORT",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "KL643",
+          "date": "2027-04-15",
+          "origin": "AMS",
+          "destination": "JFK"
+        }
+      ]
+    },
+    {
+      "pnr": "KL831F",
+      "last_name": "Huisman",
+      "passenger_name": "Koen Huisman",
+      "passenger_count": 1,
+      "flying_blue_tier": "SILVER",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_FLEX",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "KL1229",
+          "date": "2027-04-15",
+          "origin": "AMS",
+          "destination": "CDG"
+        }
+      ]
+    },
+    {
+      "pnr": "KL832G",
+      "last_name": "Postma",
+      "passenger_name": "Fleur Postma",
+      "passenger_count": 1,
+      "flying_blue_tier": "GOLD",
+      "cabin": "business",
+      "fare_class": "WORLD_BUSINESS",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "KL1235",
+          "date": "2027-04-15",
+          "origin": "AMS",
+          "destination": "CDG"
+        }
+      ]
+    },
+    {
+      "pnr": "KL833H",
+      "last_name": "Prins",
+      "passenger_name": "Bas Prins",
+      "passenger_count": 2,
+      "flying_blue_tier": "EXPLORER",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_STANDARD",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "KL1001",
+          "date": "2027-04-15",
+          "origin": "LHR",
+          "destination": "AMS"
+        },
+        {
+          "flight_number": "KL1765",
+          "date": "2027-04-15",
+          "origin": "AMS",
+          "destination": "FRA"
+        }
+      ]
+    },
+    {
+      "pnr": "KL834I",
+      "last_name": "Evers",
+      "passenger_name": "Tessa Evers",
+      "passenger_count": 1,
+      "flying_blue_tier": "PLATINUM",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_FLEX",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "KL429",
+          "date": "2027-04-16",
+          "origin": "AMS",
+          "destination": "DXB"
+        }
+      ]
+    },
+    {
+      "pnr": "KL835J",
+      "last_name": "Brouwer",
+      "passenger_name": "Jens Brouwer",
+      "passenger_count": 1,
+      "flying_blue_tier": "SILVER",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_LIGHT",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "KL1665",
+          "date": "2027-04-15",
+          "origin": "AMS",
+          "destination": "BCN"
+        }
+      ]
+    },
+    {
+      "pnr": "KL836K",
+      "last_name": "Kramer",
+      "passenger_name": "Nora Kramer",
+      "passenger_count": 2,
+      "flying_blue_tier": "GOLD",
+      "cabin": "business",
+      "fare_class": "WORLD_BUSINESS",
+      "ssr": [
+        "VGML"
+      ],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "KL1575",
+          "date": "2027-04-15",
+          "origin": "AMS",
+          "destination": "FCO"
+        }
+      ]
+    },
+    {
+      "pnr": "KL837L",
+      "last_name": "Scholten",
+      "passenger_name": "Davy Scholten",
+      "passenger_count": 1,
+      "flying_blue_tier": "EXPLORER",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_STANDARD",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "KL1822",
+          "date": "2027-04-15",
+          "origin": "BER",
+          "destination": "AMS"
+        }
+      ]
+    },
+    {
+      "pnr": "KL838M",
+      "last_name": "Blom",
+      "passenger_name": "Roos Blom",
+      "passenger_count": 1,
+      "flying_blue_tier": "ULTIMATE",
+      "cabin": "premium_comfort",
+      "fare_class": "PREMIUM_COMFORT",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "KL641",
+          "date": "2027-04-15",
+          "origin": "AMS",
+          "destination": "JFK"
+        }
+      ]
+    },
+    {
+      "pnr": "KL839N",
+      "last_name": "Hermans",
+      "passenger_name": "Mick Hermans",
+      "passenger_count": 2,
+      "flying_blue_tier": "SILVER",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_FLEX",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "KL1353",
+          "date": "2027-04-15",
+          "origin": "AMS",
+          "destination": "WAW"
+        }
+      ]
+    },
+    {
+      "pnr": "KL840O",
+      "last_name": "De Groot",
+      "passenger_name": "Bo De Groot",
+      "passenger_count": 1,
+      "flying_blue_tier": "GOLD",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_LIGHT",
+      "ssr": [
+        "UMNR"
+      ],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "KL1005",
+          "date": "2027-04-15",
+          "origin": "LHR",
+          "destination": "AMS"
+        }
+      ]
+    },
+    {
+      "pnr": "KL841P",
+      "last_name": "Peters",
+      "passenger_name": "Kyan Peters",
+      "passenger_count": 1,
+      "flying_blue_tier": "EXPLORER",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_STANDARD",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "KL1703",
+          "date": "2027-04-15",
+          "origin": "MAD",
+          "destination": "AMS"
+        }
+      ]
+    },
+    {
+      "pnr": "KL842Q",
+      "last_name": "Driessen",
+      "passenger_name": "Jasmijn Driessen",
+      "passenger_count": 2,
+      "flying_blue_tier": "PLATINUM",
+      "cabin": "business",
+      "fare_class": "WORLD_BUSINESS",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "KL1233",
+          "date": "2027-04-15",
+          "origin": "AMS",
+          "destination": "CDG"
+        }
+      ]
+    },
+    {
+      "pnr": "KL843R",
+      "last_name": "Kok",
+      "passenger_name": "Stijn Kok",
+      "passenger_count": 1,
+      "flying_blue_tier": "SILVER",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_FLEX",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "KL1765",
+          "date": "2027-04-15",
+          "origin": "AMS",
+          "destination": "FRA"
+        }
+      ]
+    },
+    {
+      "pnr": "KL844S",
+      "last_name": "Sanders",
+      "passenger_name": "Milou Sanders",
+      "passenger_count": 1,
+      "flying_blue_tier": "GOLD",
+      "cabin": "economy",
+      "fare_class": "SKYTEAM_PARTNER",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "AF1141",
+          "date": "2027-04-15",
+          "origin": "AMS",
+          "destination": "CDG"
+        }
+      ]
+    },
+    {
+      "pnr": "KL845T",
+      "last_name": "Vos",
+      "passenger_name": "Gijs Vos",
+      "passenger_count": 3,
+      "flying_blue_tier": "EXPLORER",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_STANDARD",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "KL1669",
+          "date": "2027-04-15",
+          "origin": "AMS",
+          "destination": "BCN"
+        }
+      ]
+    },
+    {
+      "pnr": "KL846U",
+      "last_name": "Rijkers",
+      "passenger_name": "Esmee Rijkers",
+      "passenger_count": 1,
+      "flying_blue_tier": "PLATINUM",
+      "cabin": "premium_comfort",
+      "fare_class": "PREMIUM_COMFORT",
+      "ssr": [
+        "BLND"
+      ],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "KL429",
+          "date": "2027-04-16",
+          "origin": "AMS",
+          "destination": "DXB"
+        }
+      ]
+    },
+    {
+      "pnr": "KL847V",
+      "last_name": "Kuiper",
+      "passenger_name": "Jesse Kuiper",
+      "passenger_count": 1,
+      "flying_blue_tier": "SILVER",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_LIGHT",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "KL1231",
+          "date": "2027-04-15",
+          "origin": "AMS",
+          "destination": "CDG"
+        }
+      ]
+    },
+    {
+      "pnr": "KL848W",
+      "last_name": "Meijerink",
+      "passenger_name": "Vera Meijerink",
+      "passenger_count": 2,
+      "flying_blue_tier": "GOLD",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_FLEX",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "KL1822",
+          "date": "2027-04-15",
+          "origin": "BER",
+          "destination": "AMS"
+        },
+        {
+          "flight_number": "KL1353",
+          "date": "2027-04-15",
+          "origin": "AMS",
+          "destination": "WAW"
+        }
+      ]
+    },
+    {
+      "pnr": "KL849X",
+      "last_name": "Nijman",
+      "passenger_name": "Cas Nijman",
+      "passenger_count": 1,
+      "flying_blue_tier": "EXPLORER",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_STANDARD",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "KL1005",
+          "date": "2027-04-15",
+          "origin": "LHR",
+          "destination": "AMS"
+        },
+        {
+          "flight_number": "KL1765",
+          "date": "2027-04-15",
+          "origin": "AMS",
+          "destination": "FRA"
+        }
+      ]
+    },
+    {
+      "pnr": "KL850Y",
+      "last_name": "Van Houten",
+      "passenger_name": "Zoe Van Houten",
+      "passenger_count": 2,
+      "flying_blue_tier": "ULTIMATE",
+      "cabin": "business",
+      "fare_class": "WORLD_BUSINESS",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "KL641",
+          "date": "2027-04-15",
+          "origin": "AMS",
+          "destination": "JFK"
+        }
+      ]
+    }
+  ]
+}

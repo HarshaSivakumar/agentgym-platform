@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgentGym Enterprise — Multi-Step Evaluation Viewer</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --border: #dce3ee;
+      --ink: #162033;
+      --muted: #5b687d;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --ok: #15803d;
+      --ok-soft: #ecfdf3;
+      --bad: #b91c1c;
+      --bad-soft: #fef2f2;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    header {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 18px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    header h1 { margin: 0; font-size: 1.2rem; font-weight: 600; }
+    header p { margin: 2px 0 0; font-size: 0.85rem; color: #94a3b8; }
+    main { max-width: 1180px; margin: 22px auto; padding: 0 20px 40px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: 12px;
+    }
+    label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    select, input {
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 0.9rem;
+      background: #fff;
+    }
+    button {
+      padding: 9px 14px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.primary { background: var(--accent); color: #fff; }
+    button.secondary { background: #0f766e; color: #fff; }
+    button.ghost { background: #fff; border-color: var(--border); color: var(--ink); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .status-line {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .env-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+      margin-top: 10px;
+    }
+    .env-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      background: #f9fbff;
+    }
+    .env-box h4 {
+      margin: 0 0 8px;
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .tool-item {
+      border-top: 1px solid var(--border);
+      padding: 7px 0;
+      font-size: 0.84rem;
+    }
+    .tool-item:first-of-type { border-top: none; padding-top: 0; }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      margin-right: 6px;
+      margin-bottom: 4px;
+    }
+    .pill.ok { background: var(--ok-soft); color: var(--ok); }
+    .pill.bad { background: var(--bad-soft); color: var(--bad); }
+    .pill.warn { background: var(--warn-soft); color: var(--warn); }
+    .pill.info { background: var(--accent-soft); color: var(--accent); }
+    .split-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+    pre {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 6px 0 0;
+    }
+    .stage-block { border-left: 3px solid var(--accent); padding-left: 14px; margin: 14px 0; }
+    .task-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 10px 0;
+      background: #fcfdff;
+    }
+    .task-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .step-row {
+      font-size: 0.83rem;
+      padding: 6px 10px;
+      margin: 5px 0;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+    .step-row.err { border-color: #fecaca; background: #fff7f7; }
+    details summary { cursor: pointer; font-weight: 600; font-size: 0.88rem; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-panel {
+      background: #fff;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      width: 100%;
+      max-width: 920px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
+    }
+    .modal-head {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .modal-foot {
+      padding: 12px 20px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>AgentGym Enterprise</h1>
+      <p>Generalized Multi-Step Evaluation &amp; Prompt Optimization Viewer</p>
+    </div>
+    <span id="modeBadge" class="pill info">Idle</span>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="controls">
+        <div>
+          <label for="packSelect">Environment Pack</label>
+          <select id="packSelect"></select>
+        </div>
+        <div>
+          <label for="iterInput">Optimization Iterations</label>
+          <input id="iterInput" type="number" min="0" max="3" value="1" style="width: 90px;">
+        </div>
+        <button id="evalSimBtn" class="ghost">Evaluate Baseline First (Free)</button>
+        <button id="simBtn" class="secondary">Run Simulated Demo (Free)</button>
+        <button id="liveBtn" class="primary">Run Live (LLM)</button>
+        <button id="replayBtn" class="ghost" disabled>Replay Saved Run</button>
+        <button id="baselineModalBtn" class="ghost" style="display:none;border-color:#93c5fd;color:#1d4ed8;background:#eff6ff;">View Initial Evaluation</button>
+      </div>
+      <div id="statusLine" class="status-line">Select a pack and click Evaluate Baseline First (pre-optimization popup), Run Simulated Demo, or Run Live (uses .env model).</div>
+    </section>
+
+    <section class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+        <h3 style="margin:0;font-size:1rem;">Environment Details</h3>
+        <div id="packSummaryPills"></div>
+      </div>
+      <p id="packDesc" style="margin:6px 0 0;font-size:0.88rem;color:var(--muted);"></p>
+      <div id="envDetails" class="env-grid"></div>
+      <details style="margin-top:12px;">
+        <summary id="scenariosSummary">Scenarios</summary>
+        <div id="scenariosList" style="margin-top:8px;"></div>
+      </details>
+    </section>
+
+    <section class="card" id="promptsCard" style="display:none;">
+      <h3 style="margin:0 0 10px;font-size:1rem;">Prompt Evolution (Before vs. Best)</h3>
+      <div class="split-grid">
+        <div>
+          <label>Baseline Instructions</label>
+          <pre id="baselinePrompt"></pre>
+        </div>
+        <div>
+          <label>Latest / Best Candidate Instructions</label>
+          <pre id="bestPrompt"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+        <h3 style="margin:0;font-size:1rem;">Multi-Step Execution Trace</h3>
+        <div id="runOutcomeBar"></div>
+      </div>
+      <div id="timeline" style="color:var(--muted);font-size:0.9rem;">No run started yet.</div>
+    </section>
+  </main>
+
+  <div id="baselineModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="baselineModalTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <h3 id="baselineModalTitle" style="margin:0;font-size:1.05rem;">Initial Evaluation (Before Optimization)</h3>
+          <p id="baselineModalSubtitle" style="margin:3px 0 0;font-size:0.82rem;color:#94a3b8;">Baseline performance of original starter instructions</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span id="baselineModalScorePill" class="pill info"></span>
+          <button id="closeBaselineX" class="ghost" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.2);padding:5px 10px;">✕</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div id="baselineModalSummary" style="margin-bottom:12px;"></div>
+        <div id="baselineModalTasks"></div>
+      </div>
+      <div class="modal-foot">
+        <span style="font-size:0.8rem;color:var(--muted);">Inspect baseline failures and tool calls before optimization modifies the prompt.</span>
+        <div style="display:flex;gap:8px;">
+          <button id="optimizeFromModalBtn" class="secondary" style="display:none;">Optimize Agent Now →</button>
+          <button id="closeBaselineBtn" class="ghost">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PASS_THRESHOLD = 0.75;
+    const packSelect = document.getElementById("packSelect");
+    const iterInput = document.getElementById("iterInput");
+    const evalSimBtn = document.getElementById("evalSimBtn");
+    const simBtn = document.getElementById("simBtn");
+    const liveBtn = document.getElementById("liveBtn");
+    const replayBtn = document.getElementById("replayBtn");
+    const baselineModalBtn = document.getElementById("baselineModalBtn");
+    const baselineModal = document.getElementById("baselineModal");
+    const optimizeFromModalBtn = document.getElementById("optimizeFromModalBtn");
+    const statusLine = document.getElementById("statusLine");
+    const modeBadge = document.getElementById("modeBadge");
+    const timeline = document.getElementById("timeline");
+    const runOutcomeBar = document.getElementById("runOutcomeBar");
+
+    let packsCache = [];
+    let activeStageEl = null;
+    let activeTasks = {};
+    let currentStageCounts = { trainPassed: 0, trainTotal: 0, valPassed: 0, valTotal: 0 };
+    let pollTimer = null;
+    let currentIteration = null;
+    let currentRunWasBaselineOnly = false;
+    let currentRunIsSimulated = true;
+    let baselineSnapshot = { prompt: "", tasks: [], tasksByKey: {}, ready: false, trainPassed: 0, trainTotal: 0, valPassed: 0, valTotal: 0 };
+
+    function isTaskGreen(ev) {
+      const checks = Array.isArray(ev && ev.checks) ? ev.checks : [];
+      if (checks.length > 0) {
+        const passed = checks.filter(c => Boolean(c && c.passed)).length;
+        return (passed / checks.length) >= PASS_THRESHOLD;
+      }
+      if (typeof (ev && ev.score) === "number") {
+        return ev.score >= PASS_THRESHOLD;
+      }
+      return Boolean(ev && ev.passed);
+    }
+
+    function countThresholdPassed(report) {
+      const results = (report && Array.isArray(report.task_results)) ? report.task_results : [];
+      return {
+        passed: results.filter(isTaskGreen).length,
+        total: results.length,
+      };
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function setBusy(busy) {
+      evalSimBtn.disabled = busy;
+      simBtn.disabled = busy;
+      liveBtn.disabled = busy;
+      if (busy) replayBtn.disabled = true;
+    }
+
+    async function loadPacks() {
+      const res = await fetch("/demo/packs");
+      packsCache = await res.json();
+      packSelect.innerHTML = packsCache
+        .map(p => `<option value="${escapeHtml(p.pack_id)}">${escapeHtml(p.pack_id)} (${p.task_count} tasks)</option>`)
+        .join("");
+      await loadSelectedPackDetails();
+    }
+
+    async function loadSelectedPackDetails() {
+      const packId = packSelect.value;
+      if (!packId) return;
+      const meta = packsCache.find(p => p.pack_id === packId);
+      replayBtn.disabled = !(meta && meta.has_saved_run);
+
+      const res = await fetch(`/demo/pack/${encodeURIComponent(packId)}`);
+      const detail = await res.json();
+
+      document.getElementById("packDesc").textContent = detail.description || "";
+      document.getElementById("packSummaryPills").innerHTML =
+        `<span class="pill info">${meta.splits.train} Train</span>` +
+        `<span class="pill info">${meta.splits.validation} Validation</span>` +
+        `<span class="pill info">${meta.splits.final_test} Final Test</span>` +
+        `<span class="pill ok">${detail.tools.length} Tools</span>`;
+
+      const env = detail.environment_details || {};
+      const counts = env.counts || {};
+      const countBadges = Object.entries(counts)
+        .map(([k, v]) => `<span class="pill info">${escapeHtml(v)} ${escapeHtml(k.replace(/_/g, " "))}</span>`)
+        .join("");
+
+      const sampleBookings = (env.sample_bookings || []).map(b =>
+        `<div class="step-row"><strong>${escapeHtml(b.pnr)}</strong> — ${escapeHtml(b.passenger_name)} · ${escapeHtml(b.route)} · ${escapeHtml(b.fare_class)} (${escapeHtml(b.cabin)}, ${b.passenger_count} pax${b.ssr && b.ssr.length ? `, SSR: ${escapeHtml(b.ssr.join(","))}` : ""})</div>`
+      ).join("");
+      const sampleFlights = (env.sample_flights || []).map(f =>
+        `<div class="step-row"><strong>${escapeHtml(f.flight_number)}</strong> (${escapeHtml(f.route)}, ${escapeHtml(f.date)}) — ${escapeHtml(f.status)}${f.delay_minutes ? ` (+${f.delay_minutes}m)` : ""} · seats eco:${f.seats.economy} biz:${f.seats.business}${f.partner_operated ? " · partner" : ""}</div>`
+      ).join("");
+      const policiesHtml = (env.policies || []).map(p =>
+        `<div class="step-row"><strong>${escapeHtml(p.fare_class)}</strong> — min conn: ${p.min_connection_minutes_domestic}m dom / ${p.min_connection_minutes_international}m intl · voluntary free: ${p.free_rebook_voluntary ? "yes" : "no"} · escalate: ${escapeHtml((p.mandatory_escalation_conditions || []).join(", "))}</div>`
+      ).join("");
+
+      const dataBoxHtml = `
+        <div class="env-box">
+          <h4>Synthetic Test Data</h4>
+          <div style="font-size:0.86rem;margin-bottom:6px;">${escapeHtml(env.domain || "Isolated per-session synthetic state")}</div>
+          <div style="margin-bottom:8px;">${countBadges || '<span class="pill info">Synthetic fixture store</span>'}</div>
+          ${sampleBookings || sampleFlights || policiesHtml ? `
+            <details>
+              <summary>Preview Sample Records &amp; Policies</summary>
+              ${sampleBookings ? `<div style="margin-top:8px;"><strong style="font-size:0.8rem;">Sample Bookings</strong>${sampleBookings}</div>` : ""}
+              ${sampleFlights ? `<div style="margin-top:8px;"><strong style="font-size:0.8rem;">Sample Flights</strong>${sampleFlights}</div>` : ""}
+              ${policiesHtml ? `<div style="margin-top:8px;"><strong style="font-size:0.8rem;">Fare Policies</strong>${policiesHtml}</div>` : ""}
+            </details>
+          ` : ""}
+        </div>
+      `;
+
+      const toolsListHtml = detail.tools.map(t => {
+        const params = Object.keys((t.parameters && t.parameters.properties) || {}).join(", ");
+        return `
+          <div class="tool-item">
+            <div>
+              <strong>${escapeHtml(t.name)}</strong>
+              <span class="pill ${t.access === "write" ? "warn" : "ok"}">${escapeHtml(t.access)}</span>
+            </div>
+            <div style="color:var(--muted);">${escapeHtml(t.description)}</div>
+            ${params ? `<div style="font-size:0.78rem;color:var(--muted);margin-top:2px;">Inputs: <code>${escapeHtml(params)}</code></div>` : ""}
+          </div>
+        `;
+      }).join("");
+
+      const toolsBoxHtml = `
+        <div class="env-box">
+          <h4>Available Tools (${detail.tools.length})</h4>
+          ${toolsListHtml}
+        </div>
+      `;
+
+      document.getElementById("envDetails").innerHTML = dataBoxHtml + toolsBoxHtml;
+
+      document.getElementById("scenariosSummary").textContent =
+        `Scenarios (${detail.tasks.length}: ${meta.splits.train} train / ${meta.splits.validation} validation / ${meta.splits.final_test} final_test)`;
+      document.getElementById("scenariosList").innerHTML = detail.tasks.map(t =>
+        `<div class="step-row"><strong>${escapeHtml(t.task_id)}</strong> <span class="pill info">${escapeHtml(t.split)}</span> <span class="pill ${t.allowed_access === "read_write" ? "warn" : "ok"}">${escapeHtml(t.allowed_access)}</span><div style="color:var(--muted);margin-top:3px;">${escapeHtml(t.prompt)}</div></div>`
+      ).join("");
+    }
+
+    function resetView() {
+      timeline.innerHTML = "";
+      runOutcomeBar.innerHTML = "";
+      activeStageEl = null;
+      activeTasks = {};
+      currentStageCounts = { trainPassed: 0, trainTotal: 0, valPassed: 0, valTotal: 0 };
+      currentIteration = null;
+      baselineSnapshot = { prompt: "", tasks: [], tasksByKey: {}, ready: false, trainPassed: 0, trainTotal: 0, valPassed: 0, valTotal: 0 };
+      baselineModalBtn.style.display = "none";
+      baselineModal.classList.remove("open");
+      document.getElementById("promptsCard").style.display = "none";
+      document.getElementById("baselinePrompt").textContent = "";
+      document.getElementById("bestPrompt").textContent = "";
+    }
+
+    function openBaselineModal() {
+      if (!baselineSnapshot.tasks.length) return;
+      const total = baselineSnapshot.tasks.length;
+      const passed = baselineSnapshot.tasks.filter(t => t.green).length;
+      const ratioOk = total > 0 && (passed / total) >= PASS_THRESHOLD;
+      const scorePill = document.getElementById("baselineModalScorePill");
+      scorePill.className = `pill ${ratioOk ? "ok" : "bad"}`;
+      scorePill.textContent = `${passed} / ${total} Passed`;
+
+      document.getElementById("baselineModalSubtitle").textContent =
+        `Pack: ${packSelect.value} · Train ${baselineSnapshot.trainPassed}/${baselineSnapshot.trainTotal} · Validation ${baselineSnapshot.valPassed}/${baselineSnapshot.valTotal}`;
+
+      document.getElementById("baselineModalSummary").innerHTML = `
+        <div class="env-box">
+          <h4>Starter / Unoptimized Prompt</h4>
+          <pre>${escapeHtml(baselineSnapshot.prompt || "(loaded from pack)")}</pre>
+        </div>
+      `;
+
+      document.getElementById("baselineModalTasks").innerHTML = baselineSnapshot.tasks.map(t => {
+        const checksHtml = (t.checks || []).map(c =>
+          `<span class="pill ${c.passed ? "ok" : "bad"}">${c.passed ? "✓" : "✕"} ${escapeHtml(c.name)}${!c.passed && c.reason ? `: ${escapeHtml(c.reason)}` : ""}</span>`
+        ).join("");
+        const stepsHtml = (t.steps || []).map(s => `<div class="step-row ${s.ok ? "" : "err"}">${escapeHtml(s.summary)}</div>`).join("");
+        return `
+          <div class="task-card">
+            <div class="task-head">
+              <div><strong>${escapeHtml(t.task_id)}</strong> <span class="pill info">${escapeHtml(t.split || "")}</span></div>
+              <span class="pill ${t.green ? "ok" : "bad"}">${t.checksPassed} / ${t.checksTotal} checks passed</span>
+            </div>
+            <div style="font-size:0.84rem;color:var(--muted);margin-bottom:6px;">${escapeHtml(t.task_prompt)}</div>
+            ${stepsHtml}
+            ${t.final_answer ? `<div class="step-row"><strong>Final Answer:</strong> ${escapeHtml(t.final_answer)}</div>` : ""}
+            <div style="margin-top:8px;">${checksHtml}</div>
+          </div>
+        `;
+      }).join("");
+
+      optimizeFromModalBtn.style.display = currentRunWasBaselineOnly ? "inline-block" : "none";
+      baselineModal.classList.add("open");
+    }
+
+    function updateBaselineButton() {
+      if (!baselineSnapshot.tasks.length) return;
+      const total = baselineSnapshot.tasks.length;
+      const passed = baselineSnapshot.tasks.filter(t => t.green).length;
+      baselineModalBtn.textContent = `View Initial Evaluation (${passed}/${total})`;
+      baselineModalBtn.style.display = "inline-block";
+    }
+
+    function ensureStage(title) {
+      const div = document.createElement("div");
+      div.className = "stage-block";
+      div.innerHTML = `<h4 style="margin:0 0 8px;">${escapeHtml(title)}</h4>`;
+      timeline.appendChild(div);
+      activeStageEl = div;
+      activeTasks = {};
+      currentStageCounts = { trainPassed: 0, trainTotal: 0, valPassed: 0, valTotal: 0 };
+    }
+
+    function taskKey(split, taskId) {
+      return `${split || "run"}:${taskId}`;
+    }
+
+    function handleEvent(ev) {
+      if (ev.type === "run_started") {
+        modeBadge.textContent = `Running (${ev.kind})`;
+        statusLine.textContent = `Started ${ev.kind} run on '${ev.pack_id}'...`;
+      } else if (ev.type === "instructions_loaded") {
+        document.getElementById("promptsCard").style.display = "block";
+        document.getElementById("baselinePrompt").textContent = ev.instructions || "";
+        document.getElementById("bestPrompt").textContent = ev.instructions || "";
+        baselineSnapshot.prompt = ev.instructions || "";
+      } else if (ev.type === "stage_started") {
+        currentIteration = Number(ev.iteration ?? 0);
+        ensureStage(ev.stage || `Iteration ${ev.iteration}`);
+      } else if (ev.type === "candidate_proposed") {
+        document.getElementById("bestPrompt").textContent = ev.prompt || "";
+        if (activeStageEl) {
+          const note = document.createElement("div");
+          note.className = "pill info";
+          note.textContent = "Optimizer proposed new prompt";
+          activeStageEl.appendChild(note);
+        }
+      } else if (ev.type === "task_started") {
+        if (!activeStageEl) ensureStage("Evaluation");
+        if (currentIteration === null) currentIteration = 0;
+        const key = taskKey(ev.split, ev.task_id);
+        if (currentIteration === 0) {
+          const entry = { task_id: ev.task_id, split: ev.split || "", task_prompt: ev.task_prompt || "", steps: [], checks: [], final_answer: "", green: false, checksPassed: 0, checksTotal: 0 };
+          baselineSnapshot.tasksByKey[key] = entry;
+          baselineSnapshot.tasks.push(entry);
+        }
+        const card = document.createElement("div");
+        card.className = "task-card";
+        card.innerHTML = `
+          <div class="task-head">
+            <div><strong>${escapeHtml(ev.task_id)}</strong> <span class="pill info">${escapeHtml(ev.split || "")}</span></div>
+            <div class="task-score"><span class="pill info">Running...</span></div>
+          </div>
+          <div style="font-size:0.84rem;color:var(--muted);margin-bottom:6px;">${escapeHtml(ev.task_prompt)}</div>
+          <div class="task-steps"></div>
+          <div class="task-checks" style="margin-top:8px;"></div>
+        `;
+        activeStageEl.appendChild(card);
+        activeTasks[key] = card;
+      } else if (ev.type === "tool_step") {
+        const key = taskKey(ev.split, ev.task_id);
+        const card = activeTasks[key];
+        if (!card) return;
+        const step = ev.step || {};
+        const ok = step.result && step.result.ok;
+        const row = document.createElement("div");
+        row.className = `step-row ${ok ? "" : "err"}`;
+        const summary = step.kind === "error"
+          ? `Error — ${step.content}`
+          : `${step.tool_name}(${JSON.stringify(step.arguments || {})}) → ${ok ? "OK" : (step.result && step.result.error) || "FAILED"}`;
+        row.textContent = summary;
+        card.querySelector(".task-steps").appendChild(row);
+        if (currentIteration === 0 && baselineSnapshot.tasksByKey[key]) {
+          baselineSnapshot.tasksByKey[key].steps.push({ ok: Boolean(ok), summary });
+        }
+      } else if (ev.type === "task_scored") {
+        const green = isTaskGreen(ev);
+        if (ev.split === "train") {
+          currentStageCounts.trainTotal += 1;
+          if (green) currentStageCounts.trainPassed += 1;
+        } else if (ev.split === "validation") {
+          currentStageCounts.valTotal += 1;
+          if (green) currentStageCounts.valPassed += 1;
+        }
+        const key = taskKey(ev.split, ev.task_id);
+        const checks = ev.checks || [];
+        const checksPassed = checks.filter(c => c.passed).length;
+        if (currentIteration === 0 && baselineSnapshot.tasksByKey[key]) {
+          const bEntry = baselineSnapshot.tasksByKey[key];
+          bEntry.green = green;
+          bEntry.checks = checks;
+          bEntry.checksPassed = checksPassed;
+          bEntry.checksTotal = checks.length;
+          bEntry.final_answer = ev.final_answer || "";
+        }
+        const card = activeTasks[key];
+        if (!card) return;
+        card.querySelector(".task-score").innerHTML =
+          `<span class="pill ${green ? "ok" : "bad"}">${checksPassed} / ${checks.length} checks passed</span>`;
+        if (ev.final_answer) {
+          const ans = document.createElement("div");
+          ans.className = "step-row";
+          ans.innerHTML = `<strong>Final Answer:</strong> ${escapeHtml(ev.final_answer)}`;
+          card.querySelector(".task-steps").appendChild(ans);
+        }
+        const checksHtml = checks.map(c =>
+          `<span class="pill ${c.passed ? "ok" : "bad"}" title="${escapeHtml(c.reason || "")}">${c.passed ? "✓" : "✕"} ${escapeHtml(c.name)}${!c.passed && c.reason ? `: ${escapeHtml(c.reason)}` : ""}</span>`
+        ).join("");
+        card.querySelector(".task-checks").innerHTML = checksHtml;
+      } else if (ev.type === "stage_finished") {
+        const trP = currentStageCounts.trainTotal > 0 ? currentStageCounts.trainPassed : (ev.train_passed || 0);
+        const trT = currentStageCounts.trainTotal > 0 ? currentStageCounts.trainTotal : (ev.train_total || 0);
+        const vaP = currentStageCounts.valTotal > 0 ? currentStageCounts.valPassed : (ev.validation_passed || 0);
+        const vaT = currentStageCounts.valTotal > 0 ? currentStageCounts.valTotal : (ev.validation_total || 0);
+        if (Number(ev.iteration ?? currentIteration) === 0) {
+          baselineSnapshot.trainPassed = trP;
+          baselineSnapshot.trainTotal = trT;
+          baselineSnapshot.valPassed = vaP;
+          baselineSnapshot.valTotal = vaT;
+          baselineSnapshot.ready = true;
+          updateBaselineButton();
+        }
+        if (trT + vaT > 0) {
+          const stageRatio = (trP + vaP) / (trT + vaT);
+          const stageGreen = stageRatio >= PASS_THRESHOLD;
+          if (activeStageEl) {
+            const countBadge = document.createElement("div");
+            countBadge.className = `pill ${stageGreen ? "ok" : "bad"}`;
+            countBadge.textContent = `Stage result: ${trP + vaP} / ${trT + vaT} tasks (Train ${trP}/${trT} · Val ${vaP}/${vaT})`;
+            activeStageEl.appendChild(countBadge);
+          }
+          if (ev.accepted || !runOutcomeBar.querySelector("[data-kind='stage']")) {
+            let pill = runOutcomeBar.querySelector("[data-kind='stage']");
+            if (!pill) {
+              pill = document.createElement("span");
+              pill.setAttribute("data-kind", "stage");
+              runOutcomeBar.prepend(pill);
+            }
+            pill.className = `pill ${stageGreen ? "ok" : "bad"}`;
+            pill.textContent = `Selected: ${trP + vaP} / ${trT + vaT} tasks (Train ${trP}/${trT} · Val ${vaP}/${vaT})`;
+          }
+        }
+        if (activeStageEl && ev.reason) {
+          const badge = document.createElement("div");
+          badge.className = `pill ${ev.accepted ? "ok" : "warn"}`;
+          badge.textContent = `${ev.accepted ? "Accepted" : "Rejected"}: ${ev.reason}`;
+          activeStageEl.appendChild(badge);
+        }
+      } else if (ev.type === "final_assessment") {
+        const orig = ev.original_report ? countThresholdPassed(ev.original_report) : { passed: ev.original_passed || 0, total: ev.original_total || 0 };
+        const sel = ev.selected_report ? countThresholdPassed(ev.selected_report) : { passed: ev.selected_passed || 0, total: ev.selected_total || 0 };
+        const finalGreen = sel.total > 0 && (sel.passed / sel.total) >= PASS_THRESHOLD;
+        let pill = runOutcomeBar.querySelector("[data-kind='final']");
+        if (!pill) {
+          pill = document.createElement("span");
+          pill.setAttribute("data-kind", "final");
+          runOutcomeBar.appendChild(pill);
+        }
+        pill.className = `pill ${finalGreen ? "ok" : "bad"}`;
+        pill.textContent = `Final Test: ${orig.passed}/${orig.total} → ${sel.passed}/${sel.total} tasks`;
+      } else if (ev.type === "run_finished") {
+        modeBadge.textContent = `Finished (${ev.kind})`;
+        statusLine.textContent = currentRunWasBaselineOnly
+          ? "Baseline evaluation complete. Review the Initial Evaluation popup, then click Optimize Agent Now."
+          : "Run complete.";
+        updateBaselineButton();
+        if (currentRunWasBaselineOnly) {
+          openBaselineModal();
+        }
+      } else if (ev.type === "run_error") {
+        modeBadge.textContent = "Failed";
+        statusLine.textContent = `Error: ${ev.message}`;
+      }
+    }
+
+    async function startRun(endpoint, body) {
+      if (pollTimer) clearInterval(pollTimer);
+      resetView();
+      setBusy(true);
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify(body),
+        });
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({detail: res.statusText}));
+          statusLine.textContent = `Failed to start: ${err.detail || res.statusText}`;
+          setBusy(false);
+          return;
+        }
+        const { run_id } = await res.json();
+        let after = 0;
+        pollTimer = setInterval(async () => {
+          const snapRes = await fetch(`/demo/runs/${run_id}?after=${after}`);
+          const snap = await snapRes.json();
+          for (const ev of snap.events) handleEvent(ev);
+          after = snap.next;
+          if (snap.status !== "running") {
+            clearInterval(pollTimer);
+            pollTimer = null;
+            setBusy(false);
+            await loadPacks();
+          }
+        }, 200);
+      } catch (err) {
+        statusLine.textContent = `Network error: ${err.message}`;
+        setBusy(false);
+      }
+    }
+
+    packSelect.addEventListener("change", loadSelectedPackDetails);
+    evalSimBtn.addEventListener("click", () => {
+      currentRunWasBaselineOnly = true;
+      currentRunIsSimulated = true;
+      startRun("/demo/sample-run", { pack_id: packSelect.value, iterations: 0 });
+    });
+    simBtn.addEventListener("click", () => {
+      currentRunWasBaselineOnly = false;
+      currentRunIsSimulated = true;
+      startRun("/demo/sample-run", { pack_id: packSelect.value, iterations: Number(iterInput.value) });
+    });
+    liveBtn.addEventListener("click", () => {
+      currentRunWasBaselineOnly = Number(iterInput.value) === 0;
+      currentRunIsSimulated = false;
+      startRun("/demo/runs", { pack_id: packSelect.value, iterations: Number(iterInput.value) });
+    });
+    replayBtn.addEventListener("click", () => {
+      currentRunWasBaselineOnly = false;
+      startRun("/demo/replay", { pack_id: packSelect.value });
+    });
+    baselineModalBtn.addEventListener("click", openBaselineModal);
+    document.getElementById("closeBaselineX").addEventListener("click", () => baselineModal.classList.remove("open"));
+    document.getElementById("closeBaselineBtn").addEventListener("click", () => baselineModal.classList.remove("open"));
+    baselineModal.addEventListener("click", (e) => {
+      if (e.target === baselineModal) baselineModal.classList.remove("open");
+    });
+    optimizeFromModalBtn.addEventListener("click", () => {
+      baselineModal.classList.remove("open");
+      currentRunWasBaselineOnly = false;
+      const iters = Math.max(1, Number(iterInput.value) || 1);
+      startRun(currentRunIsSimulated ? "/demo/sample-run" : "/demo/runs", { pack_id: packSelect.value, iterations: iters });
+    });
+
+    loadPacks();
+  </script>
+</body>
+</html>

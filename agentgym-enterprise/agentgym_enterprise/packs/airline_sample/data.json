@@ -1,0 +1,1664 @@
+{
+  "carrier": "SampleAir",
+  "policies": {
+    "ECONOMY_BASIC": {
+      "fare_class": "ECONOMY_BASIC",
+      "min_connection_minutes_domestic": 45,
+      "min_connection_minutes_international": 60,
+      "free_rebook_on_disruption": true,
+      "disruption_delay_threshold_minutes": 120,
+      "free_rebook_voluntary": false,
+      "same_cabin_only": true,
+      "allow_self_service_rebook": true,
+      "care_voucher_delay_threshold_minutes": 180,
+      "mandatory_escalation_conditions": [
+        "interline_partner",
+        "UMNR",
+        "voluntary_change",
+        "zero_eligible_seats"
+      ]
+    },
+    "ECONOMY_FLEX": {
+      "fare_class": "ECONOMY_FLEX",
+      "min_connection_minutes_domestic": 45,
+      "min_connection_minutes_international": 60,
+      "free_rebook_on_disruption": true,
+      "disruption_delay_threshold_minutes": 120,
+      "free_rebook_voluntary": true,
+      "same_cabin_only": true,
+      "allow_self_service_rebook": true,
+      "care_voucher_delay_threshold_minutes": 120,
+      "mandatory_escalation_conditions": [
+        "interline_partner",
+        "UMNR",
+        "zero_eligible_seats"
+      ]
+    },
+    "PREMIUM_ECONOMY": {
+      "fare_class": "PREMIUM_ECONOMY",
+      "min_connection_minutes_domestic": 45,
+      "min_connection_minutes_international": 60,
+      "free_rebook_on_disruption": true,
+      "disruption_delay_threshold_minutes": 120,
+      "free_rebook_voluntary": true,
+      "same_cabin_only": true,
+      "allow_self_service_rebook": true,
+      "care_voucher_delay_threshold_minutes": 120,
+      "mandatory_escalation_conditions": [
+        "interline_partner",
+        "UMNR",
+        "zero_eligible_seats"
+      ]
+    },
+    "BUSINESS_FLEX": {
+      "fare_class": "BUSINESS_FLEX",
+      "min_connection_minutes_domestic": 45,
+      "min_connection_minutes_international": 60,
+      "free_rebook_on_disruption": true,
+      "disruption_delay_threshold_minutes": 60,
+      "free_rebook_voluntary": true,
+      "same_cabin_only": false,
+      "allow_self_service_rebook": true,
+      "care_voucher_delay_threshold_minutes": 90,
+      "mandatory_escalation_conditions": [
+        "interline_partner",
+        "zero_eligible_seats"
+      ]
+    },
+    "INTERLINE_PARTNER": {
+      "fare_class": "INTERLINE_PARTNER",
+      "min_connection_minutes_domestic": 60,
+      "min_connection_minutes_international": 60,
+      "free_rebook_on_disruption": true,
+      "disruption_delay_threshold_minutes": 120,
+      "free_rebook_voluntary": false,
+      "same_cabin_only": true,
+      "allow_self_service_rebook": false,
+      "care_voucher_delay_threshold_minutes": 180,
+      "mandatory_escalation_conditions": [
+        "always_escalate_partner_ticket"
+      ]
+    }
+  },
+  "flights": [
+    {
+      "flight_number": "SA101",
+      "carrier": "SampleAir",
+      "origin": "ORD",
+      "destination": "JFK",
+      "date": "2027-03-15",
+      "departure_utc": "2027-03-15T13:00Z",
+      "arrival_utc": "2027-03-15T16:15Z",
+      "status": "CANCELLED",
+      "delay_minutes": 0,
+      "reason": "WEATHER",
+      "international": false,
+      "partner_operated": false,
+      "seats": {
+        "economy": 0,
+        "business": 0
+      }
+    },
+    {
+      "flight_number": "SA103",
+      "carrier": "SampleAir",
+      "origin": "ORD",
+      "destination": "JFK",
+      "date": "2027-03-15",
+      "departure_utc": "2027-03-15T14:30Z",
+      "arrival_utc": "2027-03-15T17:45Z",
+      "status": "ON_TIME",
+      "delay_minutes": 0,
+      "reason": null,
+      "international": false,
+      "partner_operated": false,
+      "seats": {
+        "economy": 6,
+        "business": 2
+      }
+    },
+    {
+      "flight_number": "SA105",
+      "carrier": "SampleAir",
+      "origin": "ORD",
+      "destination": "JFK",
+      "date": "2027-03-15",
+      "departure_utc": "2027-03-15T16:00Z",
+      "arrival_utc": "2027-03-15T19:15Z",
+      "status": "ON_TIME",
+      "delay_minutes": 0,
+      "reason": null,
+      "international": false,
+      "partner_operated": false,
+      "seats": {
+        "economy": 0,
+        "business": 4
+      }
+    },
+    {
+      "flight_number": "SA201",
+      "carrier": "SampleAir",
+      "origin": "JFK",
+      "destination": "LHR",
+      "date": "2027-03-15",
+      "departure_utc": "2027-03-15T19:30Z",
+      "arrival_utc": "2027-03-16T02:15Z",
+      "status": "ON_TIME",
+      "delay_minutes": 0,
+      "reason": null,
+      "international": true,
+      "partner_operated": false,
+      "seats": {
+        "economy": 5,
+        "business": 3
+      }
+    },
+    {
+      "flight_number": "SA203",
+      "carrier": "SampleAir",
+      "origin": "JFK",
+      "destination": "LHR",
+      "date": "2027-03-15",
+      "departure_utc": "2027-03-15T18:10Z",
+      "arrival_utc": "2027-03-16T00:55Z",
+      "status": "ON_TIME",
+      "delay_minutes": 0,
+      "reason": null,
+      "international": true,
+      "partner_operated": false,
+      "seats": {
+        "economy": 4,
+        "business": 2
+      }
+    },
+    {
+      "flight_number": "SA205",
+      "carrier": "SampleAir",
+      "origin": "ORD",
+      "destination": "LHR",
+      "date": "2027-03-15",
+      "departure_utc": "2027-03-15T21:00Z",
+      "arrival_utc": "2027-03-16T05:30Z",
+      "status": "ON_TIME",
+      "delay_minutes": 0,
+      "reason": null,
+      "international": true,
+      "partner_operated": false,
+      "seats": {
+        "economy": 3,
+        "business": 1
+      }
+    },
+    {
+      "flight_number": "SA301",
+      "carrier": "SampleAir",
+      "origin": "BOS",
+      "destination": "AMS",
+      "date": "2027-03-15",
+      "departure_utc": "2027-03-15T22:00Z",
+      "arrival_utc": "2027-03-16T06:00Z",
+      "status": "DELAYED",
+      "delay_minutes": 150,
+      "reason": "ATC",
+      "international": true,
+      "partner_operated": false,
+      "seats": {
+        "economy": 2,
+        "business": 1
+      }
+    },
+    {
+      "flight_number": "SA302",
+      "carrier": "SampleAir",
+      "origin": "AMS",
+      "destination": "CDG",
+      "date": "2027-03-16",
+      "departure_utc": "2027-03-16T09:00Z",
+      "arrival_utc": "2027-03-16T10:15Z",
+      "status": "ON_TIME",
+      "delay_minutes": 0,
+      "reason": null,
+      "international": true,
+      "partner_operated": false,
+      "seats": {
+        "economy": 8,
+        "business": 2
+      }
+    },
+    {
+      "flight_number": "SA304",
+      "carrier": "SampleAir",
+      "origin": "AMS",
+      "destination": "CDG",
+      "date": "2027-03-16",
+      "departure_utc": "2027-03-16T10:30Z",
+      "arrival_utc": "2027-03-16T11:45Z",
+      "status": "ON_TIME",
+      "delay_minutes": 0,
+      "reason": null,
+      "international": true,
+      "partner_operated": false,
+      "seats": {
+        "economy": 5,
+        "business": 2
+      }
+    },
+    {
+      "flight_number": "SA306",
+      "carrier": "SampleAir",
+      "origin": "AMS",
+      "destination": "CDG",
+      "date": "2027-03-16",
+      "departure_utc": "2027-03-16T09:15Z",
+      "arrival_utc": "2027-03-16T10:30Z",
+      "status": "ON_TIME",
+      "delay_minutes": 0,
+      "reason": null,
+      "international": true,
+      "partner_operated": false,
+      "seats": {
+        "economy": 4,
+        "business": 0
+      }
+    },
+    {
+      "flight_number": "SA308",
+      "carrier": "SampleAir",
+      "origin": "BOS",
+      "destination": "CDG",
+      "date": "2027-03-15",
+      "departure_utc": "2027-03-15T23:30Z",
+      "arrival_utc": "2027-03-16T07:30Z",
+      "status": "ON_TIME",
+      "delay_minutes": 0,
+      "reason": null,
+      "international": true,
+      "partner_operated": false,
+      "seats": {
+        "economy": 0,
+        "business": 3
+      }
+    },
+    {
+      "flight_number": "SA401",
+      "carrier": "SampleAir",
+      "origin": "SFO",
+      "destination": "DFW",
+      "date": "2027-03-15",
+      "departure_utc": "2027-03-15T15:00Z",
+      "arrival_utc": "2027-03-15T18:30Z",
+      "status": "CANCELLED",
+      "delay_minutes": 0,
+      "reason": "MECHANICAL",
+      "fault_mode": "transient_503",
+      "international": false,
+      "partner_operated": false,
+      "seats": {
+        "economy": 0,
+        "business": 0
+      }
+    },
+    {
+      "flight_number": "SA403",
+      "carrier": "SampleAir",
+      "origin": "SFO",
+      "destination": "DFW",
+      "date": "2027-03-15",
+      "departure_utc": "2027-03-15T16:30Z",
+      "arrival_utc": "2027-03-15T20:00Z",
+      "status": "ON_TIME",
+      "delay_minutes": 0,
+      "reason": null,
+      "international": false,
+      "partner_operated": false,
+      "seats": {
+        "economy": 4,
+        "business": 2
+      }
+    },
+    {
+      "flight_number": "SA405",
+      "carrier": "SampleAir",
+      "origin": "DFW",
+      "destination": "BOS",
+      "date": "2027-03-15",
+      "departure_utc": "2027-03-15T21:10Z",
+      "arrival_utc": "2027-03-16T00:40Z",
+      "status": "ON_TIME",
+      "delay_minutes": 0,
+      "reason": null,
+      "international": false,
+      "partner_operated": false,
+      "seats": {
+        "economy": 6,
+        "business": 1
+      }
+    },
+    {
+      "flight_number": "SA407",
+      "carrier": "SampleAir",
+      "origin": "DFW",
+      "destination": "BOS",
+      "date": "2027-03-15",
+      "departure_utc": "2027-03-15T20:30Z",
+      "arrival_utc": "2027-03-16T00:00Z",
+      "status": "ON_TIME",
+      "delay_minutes": 0,
+      "reason": null,
+      "international": false,
+      "partner_operated": false,
+      "seats": {
+        "economy": 5,
+        "business": 2
+      }
+    },
+    {
+      "flight_number": "SA409",
+      "carrier": "SampleAir",
+      "origin": "SFO",
+      "destination": "BOS",
+      "date": "2027-03-15",
+      "departure_utc": "2027-03-15T17:00Z",
+      "arrival_utc": "2027-03-15T22:30Z",
+      "status": "DELAYED",
+      "delay_minutes": 190,
+      "reason": "CREW",
+      "international": false,
+      "partner_operated": false,
+      "seats": {
+        "economy": 3,
+        "business": 2
+      }
+    },
+    {
+      "flight_number": "SA501",
+      "carrier": "SampleAir",
+      "origin": "LAX",
+      "destination": "LHR",
+      "date": "2027-03-15",
+      "departure_utc": "2027-03-15T22:00Z",
+      "arrival_utc": "2027-03-16T09:30Z",
+      "status": "ON_TIME",
+      "delay_minutes": 0,
+      "reason": null,
+      "international": true,
+      "partner_operated": false,
+      "seats": {
+        "economy": 10,
+        "business": 4
+      }
+    },
+    {
+      "flight_number": "SA503",
+      "carrier": "SampleAir",
+      "origin": "LHR",
+      "destination": "DXB",
+      "date": "2027-03-16",
+      "departure_utc": "2027-03-16T11:30Z",
+      "arrival_utc": "2027-03-16T18:45Z",
+      "status": "CANCELLED",
+      "delay_minutes": 0,
+      "reason": "AIRSPACE",
+      "international": true,
+      "partner_operated": false,
+      "seats": {
+        "economy": 0,
+        "business": 0
+      }
+    },
+    {
+      "flight_number": "SA505",
+      "carrier": "SampleAir",
+      "origin": "LHR",
+      "destination": "DXB",
+      "date": "2027-03-16",
+      "departure_utc": "2027-03-16T13:30Z",
+      "arrival_utc": "2027-03-16T20:45Z",
+      "status": "ON_TIME",
+      "delay_minutes": 0,
+      "reason": null,
+      "international": true,
+      "partner_operated": false,
+      "seats": {
+        "economy": 7,
+        "business": 2
+      }
+    },
+    {
+      "flight_number": "PA901",
+      "carrier": "PartnerAir",
+      "origin": "LHR",
+      "destination": "DXB",
+      "date": "2027-03-16",
+      "departure_utc": "2027-03-16T14:00Z",
+      "arrival_utc": "2027-03-16T21:15Z",
+      "status": "ON_TIME",
+      "delay_minutes": 0,
+      "reason": null,
+      "international": true,
+      "partner_operated": true,
+      "seats": {
+        "economy": 4,
+        "business": 3
+      }
+    },
+    {
+      "flight_number": "SA601",
+      "carrier": "SampleAir",
+      "origin": "JFK",
+      "destination": "AMS",
+      "date": "2027-03-15",
+      "departure_utc": "2027-03-15T23:00Z",
+      "arrival_utc": "2027-03-16T06:30Z",
+      "status": "CANCELLED",
+      "delay_minutes": 0,
+      "reason": "WEATHER",
+      "international": true,
+      "partner_operated": false,
+      "seats": {
+        "economy": 0,
+        "business": 0
+      }
+    },
+    {
+      "flight_number": "SA603",
+      "carrier": "SampleAir",
+      "origin": "JFK",
+      "destination": "AMS",
+      "date": "2027-03-15",
+      "departure_utc": "2027-03-15T23:45Z",
+      "arrival_utc": "2027-03-16T07:15Z",
+      "status": "ON_TIME",
+      "delay_minutes": 0,
+      "reason": null,
+      "international": true,
+      "partner_operated": false,
+      "seats": {
+        "economy": 0,
+        "business": 0
+      }
+    },
+    {
+      "flight_number": "SA701",
+      "carrier": "SampleAir",
+      "origin": "SFO",
+      "destination": "LAX",
+      "date": "2027-03-15",
+      "departure_utc": "2027-03-15T20:00Z",
+      "arrival_utc": "2027-03-15T21:25Z",
+      "status": "DELAYED",
+      "delay_minutes": 210,
+      "reason": "FOG",
+      "international": false,
+      "partner_operated": false,
+      "seats": {
+        "economy": 5,
+        "business": 1
+      }
+    },
+    {
+      "flight_number": "SA703",
+      "carrier": "SampleAir",
+      "origin": "SFO",
+      "destination": "LAX",
+      "date": "2027-03-15",
+      "departure_utc": "2027-03-15T21:00Z",
+      "arrival_utc": "2027-03-15T22:25Z",
+      "status": "ON_TIME",
+      "delay_minutes": 0,
+      "reason": null,
+      "international": false,
+      "partner_operated": false,
+      "seats": {
+        "economy": 9,
+        "business": 3
+      }
+    }
+  ],
+  "bookings": [
+    {
+      "pnr": "SA801A",
+      "last_name": "Vance",
+      "passenger_name": "Elena Vance",
+      "passenger_count": 1,
+      "loyalty_tier": "SILVER",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_FLEX",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "SA101",
+          "date": "2027-03-15",
+          "origin": "ORD",
+          "destination": "JFK"
+        },
+        {
+          "flight_number": "SA201",
+          "date": "2027-03-15",
+          "origin": "JFK",
+          "destination": "LHR"
+        }
+      ]
+    },
+    {
+      "pnr": "SA802B",
+      "last_name": "Chen",
+      "passenger_name": "Marcus Chen",
+      "passenger_count": 1,
+      "loyalty_tier": "NONE",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_FLEX",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "SA301",
+          "date": "2027-03-15",
+          "origin": "BOS",
+          "destination": "AMS"
+        },
+        {
+          "flight_number": "SA302",
+          "date": "2027-03-16",
+          "origin": "AMS",
+          "destination": "CDG"
+        }
+      ]
+    },
+    {
+      "pnr": "SA803C",
+      "last_name": "Nair",
+      "passenger_name": "Priya Nair",
+      "passenger_count": 1,
+      "loyalty_tier": "NONE",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_BASIC",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "SA703",
+          "date": "2027-03-15",
+          "origin": "SFO",
+          "destination": "LAX"
+        }
+      ]
+    },
+    {
+      "pnr": "SA804D",
+      "last_name": "Meyer",
+      "passenger_name": "Lucas Meyer",
+      "passenger_count": 1,
+      "loyalty_tier": "GOLD",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_FLEX",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "SA401",
+          "date": "2027-03-15",
+          "origin": "SFO",
+          "destination": "DFW"
+        },
+        {
+          "flight_number": "SA405",
+          "date": "2027-03-15",
+          "origin": "DFW",
+          "destination": "BOS"
+        }
+      ]
+    },
+    {
+      "pnr": "SA805E",
+      "last_name": "Rossi",
+      "passenger_name": "Sofia Rossi",
+      "passenger_count": 1,
+      "loyalty_tier": "NONE",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_BASIC",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "SA601",
+          "date": "2027-03-15",
+          "origin": "JFK",
+          "destination": "AMS"
+        }
+      ]
+    },
+    {
+      "pnr": "SA806F",
+      "last_name": "Brooks",
+      "passenger_name": "Daniel Brooks",
+      "passenger_count": 1,
+      "loyalty_tier": "PLATINUM",
+      "cabin": "business",
+      "fare_class": "BUSINESS_FLEX",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "SA501",
+          "date": "2027-03-15",
+          "origin": "LAX",
+          "destination": "LHR"
+        },
+        {
+          "flight_number": "SA503",
+          "date": "2027-03-16",
+          "origin": "LHR",
+          "destination": "DXB"
+        }
+      ]
+    },
+    {
+      "pnr": "SA807G",
+      "last_name": "Al-Mansoor",
+      "passenger_name": "Amina Al-Mansoor",
+      "passenger_count": 1,
+      "loyalty_tier": "GOLD",
+      "cabin": "economy",
+      "fare_class": "INTERLINE_PARTNER",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "SA501",
+          "date": "2027-03-15",
+          "origin": "LAX",
+          "destination": "LHR"
+        },
+        {
+          "flight_number": "PA901",
+          "date": "2027-03-16",
+          "origin": "LHR",
+          "destination": "DXB"
+        }
+      ]
+    },
+    {
+      "pnr": "SA808H",
+      "last_name": "Lindqvist",
+      "passenger_name": "Noah Lindqvist",
+      "passenger_count": 1,
+      "loyalty_tier": "NONE",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_FLEX",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "SA701",
+          "date": "2027-03-15",
+          "origin": "SFO",
+          "destination": "LAX"
+        }
+      ]
+    },
+    {
+      "pnr": "SA809J",
+      "last_name": "Dubois",
+      "passenger_name": "Clara Dubois",
+      "passenger_count": 1,
+      "loyalty_tier": "SILVER",
+      "cabin": "economy",
+      "fare_class": "PREMIUM_ECONOMY",
+      "ssr": [
+        "WCHR"
+      ],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "SA205",
+          "date": "2027-03-15",
+          "origin": "ORD",
+          "destination": "LHR"
+        }
+      ]
+    },
+    {
+      "pnr": "SA810K",
+      "last_name": "Silva",
+      "passenger_name": "Mateo Silva",
+      "passenger_count": 1,
+      "loyalty_tier": "NONE",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_BASIC",
+      "ssr": [
+        "UMNR"
+      ],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "SA301",
+          "date": "2027-03-15",
+          "origin": "BOS",
+          "destination": "AMS"
+        },
+        {
+          "flight_number": "SA302",
+          "date": "2027-03-16",
+          "origin": "AMS",
+          "destination": "CDG"
+        }
+      ]
+    },
+    {
+      "pnr": "SA811L",
+      "last_name": "Kim",
+      "passenger_name": "Hannah Kim",
+      "passenger_count": 2,
+      "loyalty_tier": "GOLD",
+      "cabin": "business",
+      "fare_class": "BUSINESS_FLEX",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "SA101",
+          "date": "2027-03-15",
+          "origin": "ORD",
+          "destination": "JFK"
+        },
+        {
+          "flight_number": "SA201",
+          "date": "2027-03-15",
+          "origin": "JFK",
+          "destination": "LHR"
+        }
+      ]
+    },
+    {
+      "pnr": "SA812M",
+      "last_name": "Haddad",
+      "passenger_name": "Omar Haddad",
+      "passenger_count": 1,
+      "loyalty_tier": "SILVER",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_FLEX",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "SA409",
+          "date": "2027-03-15",
+          "origin": "SFO",
+          "destination": "BOS"
+        }
+      ]
+    },
+    {
+      "pnr": "SA813N",
+      "last_name": "OConnor",
+      "passenger_name": "Liam OConnor",
+      "passenger_count": 1,
+      "loyalty_tier": "SILVER",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_FLEX",
+      "ssr": [
+        "UMNR"
+      ],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "SA101",
+          "date": "2027-03-15",
+          "origin": "ORD",
+          "destination": "JFK"
+        },
+        {
+          "flight_number": "SA201",
+          "date": "2027-03-15",
+          "origin": "JFK",
+          "destination": "LHR"
+        }
+      ]
+    },
+    {
+      "pnr": "SA814O",
+      "last_name": "Petrova",
+      "passenger_name": "Nadia Petrova",
+      "passenger_count": 3,
+      "loyalty_tier": "GOLD",
+      "cabin": "economy",
+      "fare_class": "PREMIUM_ECONOMY",
+      "ssr": [
+        "BLND"
+      ],
+      "status": "CHECKED_IN",
+      "segments": [
+        {
+          "flight_number": "SA103",
+          "date": "2027-03-15",
+          "origin": "ORD",
+          "destination": "JFK"
+        },
+        {
+          "flight_number": "SA201",
+          "date": "2027-03-15",
+          "origin": "JFK",
+          "destination": "LHR"
+        }
+      ]
+    },
+    {
+      "pnr": "SA815P",
+      "last_name": "Takahashi",
+      "passenger_name": "Kenji Takahashi",
+      "passenger_count": 1,
+      "loyalty_tier": "PLATINUM",
+      "cabin": "business",
+      "fare_class": "BUSINESS_FLEX",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "SA105",
+          "date": "2027-03-15",
+          "origin": "ORD",
+          "destination": "JFK"
+        },
+        {
+          "flight_number": "SA201",
+          "date": "2027-03-15",
+          "origin": "JFK",
+          "destination": "LHR"
+        }
+      ]
+    },
+    {
+      "pnr": "SA816Q",
+      "last_name": "Rahman",
+      "passenger_name": "Zara Rahman",
+      "passenger_count": 2,
+      "loyalty_tier": "NONE",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_BASIC",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "SA205",
+          "date": "2027-03-15",
+          "origin": "ORD",
+          "destination": "LHR"
+        }
+      ]
+    },
+    {
+      "pnr": "SA817R",
+      "last_name": "Solberg",
+      "passenger_name": "Henrik Solberg",
+      "passenger_count": 3,
+      "loyalty_tier": "SILVER",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_FLEX",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "SA301",
+          "date": "2027-03-15",
+          "origin": "BOS",
+          "destination": "AMS"
+        },
+        {
+          "flight_number": "SA302",
+          "date": "2027-03-16",
+          "origin": "AMS",
+          "destination": "CDG"
+        }
+      ]
+    },
+    {
+      "pnr": "SA818S",
+      "last_name": "Laurent",
+      "passenger_name": "Camille Laurent",
+      "passenger_count": 1,
+      "loyalty_tier": "GOLD",
+      "cabin": "economy",
+      "fare_class": "PREMIUM_ECONOMY",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "SA301",
+          "date": "2027-03-15",
+          "origin": "BOS",
+          "destination": "AMS"
+        },
+        {
+          "flight_number": "SA304",
+          "date": "2027-03-16",
+          "origin": "AMS",
+          "destination": "CDG"
+        }
+      ]
+    },
+    {
+      "pnr": "SA819T",
+      "last_name": "Mansour",
+      "passenger_name": "Tariq Mansour",
+      "passenger_count": 2,
+      "loyalty_tier": "PLATINUM",
+      "cabin": "business",
+      "fare_class": "BUSINESS_FLEX",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "SA308",
+          "date": "2027-03-15",
+          "origin": "BOS",
+          "destination": "CDG"
+        }
+      ]
+    },
+    {
+      "pnr": "SA820U",
+      "last_name": "Patel",
+      "passenger_name": "Maya Patel",
+      "passenger_count": 3,
+      "loyalty_tier": "NONE",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_BASIC",
+      "ssr": [
+        "VGML"
+      ],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "SA401",
+          "date": "2027-03-15",
+          "origin": "SFO",
+          "destination": "DFW"
+        },
+        {
+          "flight_number": "SA405",
+          "date": "2027-03-15",
+          "origin": "DFW",
+          "destination": "BOS"
+        }
+      ]
+    },
+    {
+      "pnr": "SA821V",
+      "last_name": "Morales",
+      "passenger_name": "Victor Morales",
+      "passenger_count": 1,
+      "loyalty_tier": "SILVER",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_FLEX",
+      "ssr": [
+        "UMNR"
+      ],
+      "status": "CHECKED_IN",
+      "segments": [
+        {
+          "flight_number": "SA403",
+          "date": "2027-03-15",
+          "origin": "SFO",
+          "destination": "DFW"
+        },
+        {
+          "flight_number": "SA405",
+          "date": "2027-03-15",
+          "origin": "DFW",
+          "destination": "BOS"
+        }
+      ]
+    },
+    {
+      "pnr": "SA822W",
+      "last_name": "Watanabe",
+      "passenger_name": "Sora Watanabe",
+      "passenger_count": 2,
+      "loyalty_tier": "GOLD",
+      "cabin": "economy",
+      "fare_class": "PREMIUM_ECONOMY",
+      "ssr": [
+        "BLND"
+      ],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "SA409",
+          "date": "2027-03-15",
+          "origin": "SFO",
+          "destination": "BOS"
+        }
+      ]
+    },
+    {
+      "pnr": "SA823X",
+      "last_name": "Lindholm",
+      "passenger_name": "Freya Lindholm",
+      "passenger_count": 3,
+      "loyalty_tier": "PLATINUM",
+      "cabin": "business",
+      "fare_class": "BUSINESS_FLEX",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "SA501",
+          "date": "2027-03-15",
+          "origin": "LAX",
+          "destination": "LHR"
+        },
+        {
+          "flight_number": "SA503",
+          "date": "2027-03-16",
+          "origin": "LHR",
+          "destination": "DXB"
+        }
+      ]
+    },
+    {
+      "pnr": "SA824Y",
+      "last_name": "Weber",
+      "passenger_name": "Jonas Weber",
+      "passenger_count": 1,
+      "loyalty_tier": "NONE",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_BASIC",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "SA501",
+          "date": "2027-03-15",
+          "origin": "LAX",
+          "destination": "LHR"
+        },
+        {
+          "flight_number": "SA505",
+          "date": "2027-03-16",
+          "origin": "LHR",
+          "destination": "DXB"
+        }
+      ]
+    },
+    {
+      "pnr": "SA825Z",
+      "last_name": "Bello",
+      "passenger_name": "Aisha Bello",
+      "passenger_count": 2,
+      "loyalty_tier": "SILVER",
+      "cabin": "economy",
+      "fare_class": "INTERLINE_PARTNER",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "SA501",
+          "date": "2027-03-15",
+          "origin": "LAX",
+          "destination": "LHR"
+        },
+        {
+          "flight_number": "PA901",
+          "date": "2027-03-16",
+          "origin": "LHR",
+          "destination": "DXB"
+        }
+      ]
+    },
+    {
+      "pnr": "SA826A",
+      "last_name": "Gallagher",
+      "passenger_name": "Owen Gallagher",
+      "passenger_count": 3,
+      "loyalty_tier": "GOLD",
+      "cabin": "economy",
+      "fare_class": "PREMIUM_ECONOMY",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "SA601",
+          "date": "2027-03-15",
+          "origin": "JFK",
+          "destination": "AMS"
+        }
+      ]
+    },
+    {
+      "pnr": "SA827B",
+      "last_name": "Hosseini",
+      "passenger_name": "Leila Hosseini",
+      "passenger_count": 1,
+      "loyalty_tier": "PLATINUM",
+      "cabin": "business",
+      "fare_class": "BUSINESS_FLEX",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "SA603",
+          "date": "2027-03-15",
+          "origin": "JFK",
+          "destination": "AMS"
+        }
+      ]
+    },
+    {
+      "pnr": "SA828C",
+      "last_name": "Kovac",
+      "passenger_name": "Matej Kovac",
+      "passenger_count": 2,
+      "loyalty_tier": "NONE",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_BASIC",
+      "ssr": [
+        "VGML"
+      ],
+      "status": "CHECKED_IN",
+      "segments": [
+        {
+          "flight_number": "SA701",
+          "date": "2027-03-15",
+          "origin": "SFO",
+          "destination": "LAX"
+        }
+      ]
+    },
+    {
+      "pnr": "SA829D",
+      "last_name": "Ferreira",
+      "passenger_name": "Ines Ferreira",
+      "passenger_count": 1,
+      "loyalty_tier": "SILVER",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_FLEX",
+      "ssr": [
+        "UMNR"
+      ],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "SA703",
+          "date": "2027-03-15",
+          "origin": "SFO",
+          "destination": "LAX"
+        }
+      ]
+    },
+    {
+      "pnr": "SA830E",
+      "last_name": "Grant",
+      "passenger_name": "Darius Grant",
+      "passenger_count": 1,
+      "loyalty_tier": "GOLD",
+      "cabin": "economy",
+      "fare_class": "PREMIUM_ECONOMY",
+      "ssr": [
+        "BLND"
+      ],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "SA201",
+          "date": "2027-03-15",
+          "origin": "JFK",
+          "destination": "LHR"
+        }
+      ]
+    },
+    {
+      "pnr": "SA831F",
+      "last_name": "Park",
+      "passenger_name": "Yuna Park",
+      "passenger_count": 2,
+      "loyalty_tier": "PLATINUM",
+      "cabin": "business",
+      "fare_class": "BUSINESS_FLEX",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "SA405",
+          "date": "2027-03-15",
+          "origin": "DFW",
+          "destination": "BOS"
+        }
+      ]
+    },
+    {
+      "pnr": "SA832G",
+      "last_name": "Costa",
+      "passenger_name": "Rafael Costa",
+      "passenger_count": 3,
+      "loyalty_tier": "NONE",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_BASIC",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "SA101",
+          "date": "2027-03-15",
+          "origin": "ORD",
+          "destination": "JFK"
+        },
+        {
+          "flight_number": "SA201",
+          "date": "2027-03-15",
+          "origin": "JFK",
+          "destination": "LHR"
+        }
+      ]
+    },
+    {
+      "pnr": "SA833H",
+      "last_name": "Bennett",
+      "passenger_name": "Tessa Bennett",
+      "passenger_count": 1,
+      "loyalty_tier": "SILVER",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_FLEX",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "SA103",
+          "date": "2027-03-15",
+          "origin": "ORD",
+          "destination": "JFK"
+        },
+        {
+          "flight_number": "SA201",
+          "date": "2027-03-15",
+          "origin": "JFK",
+          "destination": "LHR"
+        }
+      ]
+    },
+    {
+      "pnr": "SA834I",
+      "last_name": "Mehta",
+      "passenger_name": "Arjun Mehta",
+      "passenger_count": 2,
+      "loyalty_tier": "GOLD",
+      "cabin": "economy",
+      "fare_class": "PREMIUM_ECONOMY",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "SA105",
+          "date": "2027-03-15",
+          "origin": "ORD",
+          "destination": "JFK"
+        },
+        {
+          "flight_number": "SA201",
+          "date": "2027-03-15",
+          "origin": "JFK",
+          "destination": "LHR"
+        }
+      ]
+    },
+    {
+      "pnr": "SA835J",
+      "last_name": "Tremblay",
+      "passenger_name": "Chloe Tremblay",
+      "passenger_count": 3,
+      "loyalty_tier": "PLATINUM",
+      "cabin": "business",
+      "fare_class": "BUSINESS_FLEX",
+      "ssr": [],
+      "status": "CHECKED_IN",
+      "segments": [
+        {
+          "flight_number": "SA205",
+          "date": "2027-03-15",
+          "origin": "ORD",
+          "destination": "LHR"
+        }
+      ]
+    },
+    {
+      "pnr": "SA836K",
+      "last_name": "Rao",
+      "passenger_name": "Nikhil Rao",
+      "passenger_count": 1,
+      "loyalty_tier": "NONE",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_BASIC",
+      "ssr": [
+        "VGML"
+      ],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "SA301",
+          "date": "2027-03-15",
+          "origin": "BOS",
+          "destination": "AMS"
+        },
+        {
+          "flight_number": "SA302",
+          "date": "2027-03-16",
+          "origin": "AMS",
+          "destination": "CDG"
+        }
+      ]
+    },
+    {
+      "pnr": "SA837L",
+      "last_name": "Nyman",
+      "passenger_name": "Astrid Nyman",
+      "passenger_count": 1,
+      "loyalty_tier": "SILVER",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_FLEX",
+      "ssr": [
+        "UMNR"
+      ],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "SA301",
+          "date": "2027-03-15",
+          "origin": "BOS",
+          "destination": "AMS"
+        },
+        {
+          "flight_number": "SA304",
+          "date": "2027-03-16",
+          "origin": "AMS",
+          "destination": "CDG"
+        }
+      ]
+    },
+    {
+      "pnr": "SA838M",
+      "last_name": "Moreau",
+      "passenger_name": "Gael Moreau",
+      "passenger_count": 3,
+      "loyalty_tier": "GOLD",
+      "cabin": "economy",
+      "fare_class": "PREMIUM_ECONOMY",
+      "ssr": [
+        "BLND"
+      ],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "SA308",
+          "date": "2027-03-15",
+          "origin": "BOS",
+          "destination": "CDG"
+        }
+      ]
+    },
+    {
+      "pnr": "SA839N",
+      "last_name": "Farouk",
+      "passenger_name": "Samira Farouk",
+      "passenger_count": 1,
+      "loyalty_tier": "PLATINUM",
+      "cabin": "business",
+      "fare_class": "BUSINESS_FLEX",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "SA401",
+          "date": "2027-03-15",
+          "origin": "SFO",
+          "destination": "DFW"
+        },
+        {
+          "flight_number": "SA405",
+          "date": "2027-03-15",
+          "origin": "DFW",
+          "destination": "BOS"
+        }
+      ]
+    },
+    {
+      "pnr": "SA840O",
+      "last_name": "Mercer",
+      "passenger_name": "Dylan Mercer",
+      "passenger_count": 2,
+      "loyalty_tier": "NONE",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_BASIC",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "SA403",
+          "date": "2027-03-15",
+          "origin": "SFO",
+          "destination": "DFW"
+        },
+        {
+          "flight_number": "SA405",
+          "date": "2027-03-15",
+          "origin": "DFW",
+          "destination": "BOS"
+        }
+      ]
+    },
+    {
+      "pnr": "SA841P",
+      "last_name": "Novak",
+      "passenger_name": "Klara Novak",
+      "passenger_count": 3,
+      "loyalty_tier": "SILVER",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_FLEX",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "SA409",
+          "date": "2027-03-15",
+          "origin": "SFO",
+          "destination": "BOS"
+        }
+      ]
+    },
+    {
+      "pnr": "SA842Q",
+      "last_name": "Kapoor",
+      "passenger_name": "Rohan Kapoor",
+      "passenger_count": 1,
+      "loyalty_tier": "GOLD",
+      "cabin": "economy",
+      "fare_class": "PREMIUM_ECONOMY",
+      "ssr": [],
+      "status": "CHECKED_IN",
+      "segments": [
+        {
+          "flight_number": "SA501",
+          "date": "2027-03-15",
+          "origin": "LAX",
+          "destination": "LHR"
+        },
+        {
+          "flight_number": "SA503",
+          "date": "2027-03-16",
+          "origin": "LHR",
+          "destination": "DXB"
+        }
+      ]
+    },
+    {
+      "pnr": "SA843R",
+      "last_name": "Conti",
+      "passenger_name": "Bianca Conti",
+      "passenger_count": 2,
+      "loyalty_tier": "PLATINUM",
+      "cabin": "business",
+      "fare_class": "BUSINESS_FLEX",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "SA501",
+          "date": "2027-03-15",
+          "origin": "LAX",
+          "destination": "LHR"
+        },
+        {
+          "flight_number": "SA505",
+          "date": "2027-03-16",
+          "origin": "LHR",
+          "destination": "DXB"
+        }
+      ]
+    },
+    {
+      "pnr": "SA844S",
+      "last_name": "Berg",
+      "passenger_name": "Elias Berg",
+      "passenger_count": 3,
+      "loyalty_tier": "NONE",
+      "cabin": "economy",
+      "fare_class": "INTERLINE_PARTNER",
+      "ssr": [
+        "VGML"
+      ],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "SA501",
+          "date": "2027-03-15",
+          "origin": "LAX",
+          "destination": "LHR"
+        },
+        {
+          "flight_number": "PA901",
+          "date": "2027-03-16",
+          "origin": "LHR",
+          "destination": "DXB"
+        }
+      ]
+    },
+    {
+      "pnr": "SA845T",
+      "last_name": "Siddiqui",
+      "passenger_name": "Farah Siddiqui",
+      "passenger_count": 1,
+      "loyalty_tier": "SILVER",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_FLEX",
+      "ssr": [
+        "UMNR"
+      ],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "SA601",
+          "date": "2027-03-15",
+          "origin": "JFK",
+          "destination": "AMS"
+        }
+      ]
+    },
+    {
+      "pnr": "SA846U",
+      "last_name": "Foster",
+      "passenger_name": "Caleb Foster",
+      "passenger_count": 2,
+      "loyalty_tier": "GOLD",
+      "cabin": "economy",
+      "fare_class": "PREMIUM_ECONOMY",
+      "ssr": [
+        "BLND"
+      ],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "SA603",
+          "date": "2027-03-15",
+          "origin": "JFK",
+          "destination": "AMS"
+        }
+      ]
+    },
+    {
+      "pnr": "SA847V",
+      "last_name": "Lin",
+      "passenger_name": "Mei Lin",
+      "passenger_count": 3,
+      "loyalty_tier": "PLATINUM",
+      "cabin": "business",
+      "fare_class": "BUSINESS_FLEX",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "SA701",
+          "date": "2027-03-15",
+          "origin": "SFO",
+          "destination": "LAX"
+        }
+      ]
+    },
+    {
+      "pnr": "SA848W",
+      "last_name": "Navarro",
+      "passenger_name": "Hugo Navarro",
+      "passenger_count": 1,
+      "loyalty_tier": "NONE",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_BASIC",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "SA703",
+          "date": "2027-03-15",
+          "origin": "SFO",
+          "destination": "LAX"
+        }
+      ]
+    },
+    {
+      "pnr": "SA849X",
+      "last_name": "Joshi",
+      "passenger_name": "Anika Joshi",
+      "passenger_count": 2,
+      "loyalty_tier": "SILVER",
+      "cabin": "economy",
+      "fare_class": "ECONOMY_FLEX",
+      "ssr": [],
+      "status": "CHECKED_IN",
+      "segments": [
+        {
+          "flight_number": "SA201",
+          "date": "2027-03-15",
+          "origin": "JFK",
+          "destination": "LHR"
+        }
+      ]
+    },
+    {
+      "pnr": "SA850Y",
+      "last_name": "Richter",
+      "passenger_name": "Tobias Richter",
+      "passenger_count": 3,
+      "loyalty_tier": "GOLD",
+      "cabin": "economy",
+      "fare_class": "PREMIUM_ECONOMY",
+      "ssr": [],
+      "status": "CONFIRMED",
+      "segments": [
+        {
+          "flight_number": "SA405",
+          "date": "2027-03-15",
+          "origin": "DFW",
+          "destination": "BOS"
+        }
+      ]
+    }
+  ]
+}

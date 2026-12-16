@@ -1,0 +1,22 @@
+[project]
+name = "agntcy-directory-service"
+version = "1.0.0"
+description = "Enterprise FastAPI + Uvicorn REST wrapper around the agntcy-dir Python SDK"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "agntcy-dir>=1.8.1",
+    "apscheduler>=3.11",
+    "azure-ai-projects>=2.10.0",
+    "azure-identity>=1.27.0",
+    "fastapi[standard]>=0.162.3",
+    "ioa-observe-sdk>=1.1.2",
+    "psycopg[binary]>=3.1.0",
+    "pydantic-settings>=2.16.2",
+    "redis>=5.0.0",
+    "sqlalchemy>=2.0.0",
+    "uvicorn>=0.54.0",
+]
+
+[[tool.uv.index]]
+url = "https://buf.build/gen/python"

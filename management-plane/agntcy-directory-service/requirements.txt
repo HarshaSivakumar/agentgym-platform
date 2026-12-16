@@ -1,0 +1,11 @@
+agntcy-dir
+fastapi[standard]
+uvicorn
+pydantic-settings
+sqlalchemy
+psycopg[binary]
+redis
+apscheduler
+azure-ai-projects
+azure-identity
+ioa-observe-sdk

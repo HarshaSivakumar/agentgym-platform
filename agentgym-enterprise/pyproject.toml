@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentgym-enterprise"
+version = "0.1.0"
+description = "Generalized multi-step agent evaluation and prompt optimization engine"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.110",
+    "pydantic>=2.0",
+    "python-dotenv>=1.0",
+    "requests>=2.31",
+    "uvicorn>=0.27",
+]
+
+[project.optional-dependencies]
+llm = ["openai>=1.30"]
+
+[project.scripts]
+agentgym-enterprise = "agentgym_enterprise.launch:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["agentgym_enterprise*"]
+
+[tool.setuptools.package-data]
+agentgym_enterprise = ["static/*.html", "packs/*/*.json"]

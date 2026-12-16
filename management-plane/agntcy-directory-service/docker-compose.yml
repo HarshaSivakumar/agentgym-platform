@@ -1,0 +1,136 @@
+services:
+  # Agntcy Directory UI (Standalone React Portal)
+  directory-ui:
+    build:
+      context: ../agntcy-directory-ui
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    depends_on:
+      - directory-service
+    restart: unless-stopped
+
+  # Agntcy Directory Service (FastAPI + Uvicorn Python Backend)
+  directory-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - DIRECTORY_CLIENT_SERVER_ADDRESS=${DIRECTORY_CLIENT_SERVER_ADDRESS:-agntcy-server:8888}
+      - DIRECTORY_CLIENT_AUTH_MODE=insecure
+      - DATABASE_URL=postgresql+psycopg://postgres:postgres_password@postgres:5432/agntcy_db
+      - REDIS_URL=redis://redis:6379/0
+      - OTLP_HTTP_ENDPOINT=http://otel-collector:4318
+      - CLICKHOUSE_ENDPOINT=http://default:clickhouse_password@clickhouse:8123
+      - ENVIRONMENT=production
+      - OBSERVE_ENABLED=true
+      - EVALUATION_ENABLED=true
+      # Microsoft Azure AI Foundry Sync (Reader URL + Token)
+      - FOUNDRY_PROJECT_ENDPOINT=${FOUNDRY_PROJECT_ENDPOINT:-}
+      - FOUNDRY_ACCESS_TOKEN=${FOUNDRY_ACCESS_TOKEN:-}
+      - FOUNDRY_AUTH_MODE=${FOUNDRY_AUTH_MODE:-token}
+      # - FOUNDRY_AUTO_SYNC_ENABLED=true
+      # - FOUNDRY_SYNC_INTERVAL_MINUTES=30
+    depends_on:
+      - agntcy-server
+      - postgres
+      - redis
+      - otel-collector
+    restart: unless-stopped
+
+  # Official AGNTCY Core gRPC Directory Daemon (Peer-to-Peer DHT / Discovery Engine)
+  agntcy-server:
+    image: ghcr.io/agntcy/dir-ctl:latest
+    command: ["daemon", "start"]
+    ports:
+      - "8888:8888" # Core gRPC Directory API
+      - "8889:8889" # HTTP API & Dashboard
+      - "8999:8999" # Peer-to-Peer DHT Network
+    restart: unless-stopped
+
+  # PostgreSQL (Enterprise relational persistence for MAS sessions & Foundry ledger)
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: agntcy_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d agntcy_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # Redis (Enterprise distributed cache, session store & live events)
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # OpenTelemetry Collector (Receives OTLP traces & exports to ClickHouse)
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:latest
+    command: ["--config=/etc/otel-collector.yaml"]
+    volumes:
+      - ./deploy/otel-collector.yaml:/etc/otel-collector.yaml:ro
+    ports:
+      - "4317:4317" # OTLP gRPC
+      - "4318:4318" # OTLP HTTP
+    depends_on:
+      - clickhouse
+    restart: unless-stopped
+
+  # ClickHouse Database (Long-term analytical telemetry store for MAS traces)
+  clickhouse:
+    image: clickhouse/clickhouse-server:24.8-alpine
+    ports:
+      - "8123:8123" # HTTP API
+      - "9000:9000" # Native TCP client
+    environment:
+      - CLICKHOUSE_DB=default
+      - CLICKHOUSE_USER=default
+      - CLICKHOUSE_PASSWORD=clickhouse_password
+    volumes:
+      - clickhouse_data:/var/lib/clickhouse
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+    restart: unless-stopped
+
+  # Grafana (Visualizes MAS metrics and ClickHouse traces)
+  grafana:
+    image: grafana/grafana:11.3.0
+    ports:
+      - "3001:3000" # Port 3001 on host to avoid conflict with React UI dev server
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_INSTALL_PLUGINS=grafana-clickhouse-datasource
+    volumes:
+      - grafana_data:/var/lib/grafana
+    depends_on:
+      - clickhouse
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  redis_data:
+  clickhouse_data:
+  grafana_data:
