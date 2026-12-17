@@ -30,25 +30,22 @@ jobs:
           npm ci
           npm run build
 
-      - name: Set up Python 3.12
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-
-      - name: Assemble deployment bundle and install Python packages
+      - name: Package lightweight deployment zip
         run: |
           mkdir -p bundle
           cp -r management-plane/agntcy-directory-service/app bundle/app
           cp management-plane/agntcy-directory-service/main.py bundle/
-          cp management-plane/agntcy-directory-service/requirements.txt bundle/
+          cp -r agentgym-enterprise/agentgym_enterprise bundle/agentgym_enterprise
           cp -r management-plane/agntcy-directory-ui/dist bundle/dist
 
-          python -m pip install --upgrade pip
-          python -m pip install \
-            --extra-index-url https://buf.build/gen/python \
-            -r management-plane/agntcy-directory-service/requirements.txt \
-            "./agentgym-enterprise[llm]" \
-            --target bundle/.python_packages/lib/site-packages
+          {
+            echo "--extra-index-url https://buf.build/gen/python"
+            cat management-plane/agntcy-directory-service/requirements.txt
+            echo ""
+            echo "python-dotenv>=1.0"
+            echo "requests>=2.31"
+            echo "openai>=1.30"
+          } > bundle/requirements.txt
 
           cd bundle
           zip -qr ../release.zip .
